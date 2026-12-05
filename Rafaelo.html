@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rafaelo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>:root{--bg:#f6f1e7;--bg2:#efe6d2;--card:#fffdf8;--ink:#10223f;--mut:#5b6679;--gold:#b8842a;--line:#e1d8c5;--ok:#1f7a4d;--okb:#dff3e7;--no:#b3261e;--nob:#fbe3e0;--acc:#10223f;--accf:#f6f1e7;--sh:0 6px 20px rgba(16,34,63,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a33;--bg2:#0e2244;--card:#12284a;--ink:#f3ead7;--mut:#9fb0c9;--gold:#e0b25a;--line:#24406b;--ok:#6fd3a0;--okb:#123d2d;--no:#ff9a92;--nob:#4a1c1f;--acc:#e0b25a;--accf:#0a1a33;--sh:0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0a1a33;--bg2:#0e2244;--card:#12284a;--ink:#f3ead7;--mut:#9fb0c9;--gold:#e0b25a;--line:#24406b;--ok:#6fd3a0;--okb:#123d2d;--no:#ff9a92;--nob:#4a1c1f;--acc:#e0b25a;--accf:#0a1a33;--sh:0 6px 20px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:16px/1.6 Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
+#w{max-width:640px;margin:0 auto;padding:14px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
+.logo{font:700 30px Fraunces,Georgia,serif;background:none;border:0;border-bottom:3px solid var(--gold);color:var(--ink);padding:0 2px;cursor:pointer}
+.tools{display:flex;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);font-size:19px;box-shadow:var(--sh)}
+.link{background:none;border:0;color:var(--mut);padding:10px 6px;min-height:44px;font-size:14px}
+h2,h3,h4{margin:.6em 0 .4em;line-height:1.4}h2{font-size:21px}h3{font:600 19px/1.5 Fraunces,Georgia,serif;direction:ltr;text-align:left}h4{font-size:16px;direction:ltr;text-align:left}
+.en{direction:ltr;unicode-bidi:isolate;text-align:left}
+.hero{background:linear-gradient(135deg,var(--acc),#2a4a7c);color:var(--accf);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero b{font-size:20px;display:block}.hero span{opacity:.85;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;color:var(--mut);font-size:13px;box-shadow:var(--sh)}
+.stats b{display:block;font:700 24px Fraunces,Georgia,serif;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:right;min-height:88px;box-shadow:var(--sh)}
+.mode i{font-style:normal;font-size:22px;display:block}.mode b{display:block;font-size:16px}.mode span{color:var(--mut);font-size:13px}
+.mode.gold{background:var(--acc);color:var(--accf);border-color:var(--acc);grid-column:1/-1}.mode.gold span{color:var(--accf);opacity:.85}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e8c36f);transition:width .4s;border-radius:9px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.pill{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;min-height:38px}
+.pill.x{color:var(--no);border-color:var(--no)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:10px 0 0;color:var(--mut);font-size:14px}
+.chip{background:var(--card);border:1px solid var(--gold);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--ink)}
+.th{color:var(--gold);font-weight:600;margin:12px 0 0;direction:ltr;text-align:left}.hint{color:var(--mut);margin:0 0 4px;font-size:14px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;direction:ltr;padding:12px 14px;margin:8px 0;background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:50px;box-shadow:var(--sh);animation:up .3s both}
+.opt b{min-width:1.4em;color:var(--gold)}
+.opt.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no);animation:shake .4s}
+.opt:disabled{cursor:default;color:var(--ink)}
+.btn{background:var(--acc);color:var(--accf);border:0;border-radius:12px;padding:12px 20px;font-weight:700;min-height:50px;width:100%;margin-top:10px;box-shadow:var(--sh)}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.dng{background:var(--no);color:#fff}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;border:1.5px solid;animation:up .3s both}.fb p{margin:.5em 0}
+.fb.ok{background:var(--okb);border-color:var(--ok)}.fb.no{background:var(--nob);border-color:var(--no)}
+.fb>b{font-size:17px}.fb.ok>b{color:var(--ok)}.fb.no>b{color:var(--no)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tag{border-radius:8px;padding:4px 10px;font-size:14px;direction:ltr;display:inline-block}
+.tag.g{background:var(--okb);color:var(--ok)}.tag.r{background:var(--nob);color:var(--no)}
+.why{background:var(--card);border-radius:10px;padding:10px 12px;margin-top:8px;border-right:4px solid var(--gold)}
+.why small{display:block;color:var(--gold);font-weight:700}
+.sm{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:var(--sh)}
+.okt{color:var(--ok);font-weight:600;margin:.3em 0;direction:ltr;text-align:left}
+.big{font:700 64px Fraunces,Georgia,serif;text-align:center;margin-top:16px}.c{text-align:center}
+.ring{width:140px;height:140px;border-radius:50%;margin:16px auto 6px;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:112px;height:112px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 30px Fraunces,Georgia,serif}
+.empty{color:var(--mut);padding:20px 0;text-align:center}
+select{width:100%;font:inherit;padding:10px;margin:0 0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+.ov{position:fixed;inset:0;background:rgba(5,12,25,.6);display:grid;place-items:end center;padding:16px;z-index:9;animation:fade .2s}
+.sheet{background:var(--bg);border-radius:20px;padding:18px;width:100%;max-width:560px;border:1px solid var(--line);animation:up .25s both}
+.lst{max-height:55vh;overflow:auto}
+.lst button{display:flex;justify-content:space-between;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0;min-height:48px;direction:ltr}
+.lst button.on{border-color:var(--gold)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qtop{flex-wrap:wrap}.dua{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:12px 16px;margin-bottom:14px;text-align:center;color:var(--ink);font-size:17px;line-height:2}.dua p{margin:.3em 0}.dua p+p{font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div id="w">
+<div class="top"><button class="logo" data-act="home" aria-label="الرئيسية">Rafaelo</button><div class="tools"><button class="ic" data-act="fs" aria-label="حجم الخط">Aa</button><button class="ic" id="tb" data-act="tb" aria-label="تبديل المظهر">🌗</button><button class="ic" id="sb" data-act="sb" aria-label="الصوت">🔊</button></div></div>
+<div id="app"></div></div>
+<script>
+
+const M=[
+["The Alma Ata Declaration, which defined the PHC concept, was adopted in:",["1948","1966","1978","1986"],2,"The PHC is the basic structural and functional unit of public health service, per the Alma Ata Declaration of 1978."],
+["The medical officer should visit each sub-centre at least once every:",["Week","Fortnight","Month","Quarter"],1,"Visit on a fixed day to check staff work and provide curative services."],
+["The medical officer organises a “health day” at the Anganwadi centre:",["Weekly","Every fortnight","Once a month","Once a year"],2,"A monthly health day is part of the curative duties."],
+["The minimum free chlorine needed after 1 hour of contact is:",["0.1 mg/L","0.5 mg/L","2 mg/L","5 mg/L"],1,"At least 0.5 mg/L of free chlorine for 1 hour."],
+["The chlorination “breakpoint” is reached when:",["Water becomes turbid","Chlorine demand is met and free chlorine starts to appear","All chlorine is lost","pH falls below 5"],1,"Beyond the breakpoint, added chlorine remains as free chlorine."],
+["The main disinfecting agent formed when chlorine is added to water is:",["Hydrochloric acid","Hypochlorous acid","Hypochlorite ions only","Chloride ions"],1,"HCl is neutralised by alkalinity; HOCl does most of the killing, hypochlorite ions only a little."],
+["Natural history of disease describes how a disease progresses:",["After treatment starts","Only in the clinical stage","In an individual over time without intervention","In a population after vaccination"],2,"It runs from exposure to recovery, disability or death, without medical intervention."],
+["The epidemiologic triad consists of:",["Time, place, person","Agent, host, environment","Exposure, outcome, confounder","Prevention, treatment, rehabilitation"],1,"Disease results from interaction between agent, host and environment."],
+["In the pre-pathogenesis phase:",["The agent has multiplied in the host","Symptoms have appeared","Disability is established","The agent has not yet entered the host, but favouring factors exist"],3,"Pathogenesis begins when the agent enters the susceptible host."],
+["Which is NOT one of the six health system building blocks?",["Financing","Urban housing policy","Health information systems","Leadership/governance"],1,"The six are service delivery, workforce, information, medical products, financing and leadership/governance."],
+["Which part belongs to the water seal (RCA type) latrine?",["Chlorinator","Sedimentation tank","Trap","Sewage treatment plant"],2,"Parts: squatting plate, pan, trap, connecting pipe, dug well (pit), superstructure."],
+["Which is NOT a laboratory technician duty at the PHC?",["Examine sputum","Test drinking water samples","Prescribe outpatient treatment","Prepare throat swabs"],2,"Prescribing is the medical officer’s role."],
+["Who verifies the eligible couple register and checks contraceptive stock with depot holders?",["Pharmacist","Lab technician","Driver","Block extension health educator"],3,"Also supervises field workers in education and motivation."],
+["Rehabilitation belongs to which level of prevention?",["Primary","Secondary","Tertiary","Primordial"],2,"Leavell’s levels: primary, secondary, tertiary (rehabilitation)."]];
+const X=[
+["Select the possible final outcomes of the natural history of a disease:",["Recovery","Disability","Death","Latent period","Exposure"],[0,1,2],"The pathogenesis phase ends in recovery, disability or death."],
+["Select the principles of chlorination:",["Water clear and free from turbidity","Chlorine demand estimated","Contact of at least 1 hour","5 minutes of contact is enough","Turbid water needs no pre-treatment"],[0,1,2],"Plus at least 0.5 mg/L free chlorine for 1 hour."],
+["Select the non-service type latrines for unsewered areas:",["Bore hole","Dug well (pit)","Water seal (RCA)","Septic tank","Water carriage system"],[0,1,2,3],"Water carriage systems with treatment plants serve sewered areas."],
+["Select the recognised functions of a PHC:",["Medical care","MCH and family planning","Collection and reporting of vital statistics","Referral services","Organ transplantation"],[0,1,2,3],"Others: safe water, sanitation, endemic disease control, health education, basic lab services."],
+["Select the ways faeces can transmit infection:",["Contaminated water","Dirty hands","House flies","Raw unwashed vegetables grown on sewage water","Direct sunlight"],[0,1,2,3],"Hence safe disposal of human excreta is vital."],
+["Select what the “What’s missing?” slide says is overlooked in the building blocks:",["Community","Community-based health services","Health production by households","Civil society engagement","Hospital brand names"],[0,1,2,3],"These often disappear during planning and budgeting."]];
+const E=[
+["Natural history of disease: match the stage",["Stage of susceptibility","Stage of subclinical disease","Stage of clinical disease","Recovery, disability or death","Health promotion"],[
+["Pathologic changes are present but there are no symptoms yet",1,"Subclinical stage, the latent presymptomatic period."],
+["Usual time of diagnosis",2,"Diagnosis usually follows symptom onset."],
+["Agent has not entered the host; favouring factors exist",0,"Pre-pathogenesis."],
+["Primary prevention level of Leavell",4,"Health promotion and specific protection."]]],
+["PHC staff: match the duty to the staff member",["Medical officer","Nurse midwife","Block extension health educator","Lab technician","Nutritionist"],[
+["Holds monthly staff meetings and prepares indents for drugs and vaccines",0,"Administrative work."],
+["Ensures tetanus immunisation and at least 3 prenatal visits",1,"Plus iron and folic acid for every pregnant woman."],
+["Organises health days at fairs and market days",2,"Also prepares monthly educational reports."],
+["Collects sera from suspected encephalitis cases",3,"Also assists in Kala Azar search operations."]]],
+["Health system building blocks: match the statement",["Service delivery","Health workforce","Information","Medical products and technologies","Financing","Leadership/governance"],[
+["Out-of-pocket expenses remain a major barrier to use",4,"Good financing protects from catastrophic costs."],
+["Oversight, regulation and accountability",5,"Governance."],
+["iCCM rollout faces supply chain barriers",3,"Timely availability of essential medicines."],
+["Sufficient, fairly distributed, competent staff",1,"Workforce."]]]];
+const S=[
+["A 28-week pregnant woman in the midwife’s area is not registered. What is the BEST action?",["Wait until she delivers","Advise her to attend only if unwell","Register her at the sub-centre/PHC and ensure 3 prenatal visits, tetanus immunisation and iron-folic acid","Refer her to a tertiary hospital immediately"],2,"The midwife contacts every pregnant woman, registers her and ensures routine antenatal care."],
+["During a home delivery the midwife notices an abnormality in labour. BEST action?",["Seek medical aid without delay","Let labour continue unobserved","Wait for the postnatal period","Hand out a contraceptive kit"],0,"Normal labour is not interfered with, but any abnormality needs immediate medical aid."],
+["A village well water is turbid and the team wants to chlorinate. BEST plan?",["Add chlorine and leave 5 minutes","Add double the chlorine to overcome turbidity","Clear the turbidity, estimate chlorine demand, keep 0.5 mg/L free chlorine for 1 hour","Skip chlorine and boil one sample"],2,"Turbidity must be removed, demand estimated, then free chlorine of at least 0.5 mg/L held for 1 hour."],
+["An Anganwadi worker finds a severely malnourished, sick 2-year-old. BEST action?",["Record only and recheck in a year","Give supplementary food and wait","Refer the child to the PHC","Wait for the next health day"],2,"Severely malnourished, sick children are referred to the PHC."],
+["A screening programme finds asymptomatic disease early so treatment starts promptly. Which level of prevention?",["Primary","Secondary","Tertiary","Health promotion"],1,"Early diagnosis and prompt treatment is secondary prevention."],
+["A district plans only more hospital beds, though many communities cannot reach national services. What does the plan miss?",["Community-based services, health production and civil society engagement","Larger car parks","More clerical staff","Private insurance advertising"],0,"Facility-based care alone will not remove unmet need, inequity or preventable death."]];
+const ALL=[];
+M.forEach(([q,o,a,e])=>ALL.push({k:'MCQ',q,o,a:[a],e}));
+X.forEach(([q,o,a,e])=>ALL.push({k:'Pick all',q,o,a,e,m:1}));
+E.forEach(([th,o,it])=>it.forEach(([q,a,e])=>ALL.push({k:'EMQ',th,q,o,a:[a],e})));
+S.forEach(([q,o,a,e])=>ALL.push({k:'Scenario',q,o,a:[a],e}));
+ALL.forEach(x=>x.l='Core set');
+const N=[["Primary Health Care",[
+["The first level of contact between the individual and the health system is:",["Primary health care","Secondary health care","Tertiary health care","Quaternary care"],0,"Primary care is closest to the people and provided by primary health centres."],
+["The first referral level, provided by district hospitals, is:",["Primary care","Tertiary care","Community care","Secondary care"],3,"Secondary care deals with more complex problems and curative services."],
+["Super-specialist care in regional or central institutions, including training programmes, is:",["Secondary care","Tertiary care","Primary care","Home care"],1,"Tertiary care is the super-specialist level."],
+["PHC became a core WHO policy with the declaration of:",["Ottawa 1986","Geneva 1948","Alma-Ata 1978","Rio 1992"],2,"Alma-Ata 1978 launched Health-for-All by the year 2000."],
+["The commitment to PHC was renewed in 1998 by the:",["World Bank","World Health Assembly","UN Security Council","UNICEF board"],1,"This led to Health-for-All for the twenty-first century."],
+["The 1978 Alma-Ata conference was held by WHO and UNICEF in:",["Geneva","New York","Alma-Ata (USSR)","Cairo"],2,"134 governments and many voluntary agencies attended."],
+["Which is NOT a principle of PHC?",["Social equity","Nation-wide coverage","Self-reliance","Hospital-centred specialisation"],3,"Principles: equity, coverage, self-reliance, inter-sectoral coordination, people’s involvement."],
+["Accessibility in PHC includes:",["Geographic, economic and cultural access","Financial audits only","Specialist referral only","Evaluation of care"],0,"Services must be reachable and convenient."],
+["“Care can be obtained whenever people need it” defines:",["Adequacy","Availability","Assessability","Continuity"],1,"Availability."],
+["“Care can be readily evaluated” defines:",["Assessability","Accountability","Acceptability","Appropriateness"],0,"Assessability."],
+["Regular review of financial records by certified public accountants is:",["Affordability","Adequacy","Accountability","Accessibility"],2,"Accountability."],
+["Care that covers prevention, early detection, diagnosis, treatment, follow-up and rehabilitation is:",["Comprehensive","Complete","Continuous","Adequate"],1,"Completeness covers all aspects of one medical problem."],
+["Care provided for all types of health problems is:",["Completeness","Continuity","Comprehensiveness","Availability"],2,"Comprehensiveness."],
+["Management of a patient’s care coordinated among providers over time is:",["Continuity","Completeness","Accessibility","Acceptability"],0,"Continuity of care."],
+["A service proportionate to requirement, with enough volume to meet community need, is:",["Appropriateness","Affordability","Adequacy","Assessability"],2,"Adequacy."],
+["Cost within the means of the individual and the country is:",["Affordability","Adequacy","Availability","Accountability"],0,"Affordability."],
+["Acceptability of care depends on:",["Hospital size","Communication, trust and confidentiality","Drug prices only","Distance only"],1,"Patients must trust care and believe in confidentiality."],
+["How many core activities did Alma-Ata list for PHC?",["6","8","10","12"],2,"Ten, from health education to referral services."],
+["Which strategy targets major causes of mortality among disadvantaged groups?",["Reducing excess mortality of poor marginalised populations","Developing enabling policy","Developing sustainable systems","Reducing private costs"],0,"First of the four WHO strategies of PHC."],
+["A health team is:",["Only doctors in a hospital","A group working together to promote better health in the community","A committee of donors","Laboratory staff only"],1,"Its main goal is quality patient care."],
+["Which is listed in addition to the ten core activities?",["Cosmetic surgery","Organ transplantation","Health and social care of the elderly","Space medicine"],2,"Also mental health and physical handicaps."]],
+[["Select the principles of PHC:",["Social equity","Nation-wide coverage","Self-reliance","Inter-sectoral coordination","People’s involvement","Profit-based pricing"],[0,1,2,3,4],"Plus participation in planning and implementation."],
+["Select what PHC includes:",["Health promotion","Illness prevention","Care of the sick","Advocacy","Community development","Only super-specialist surgery"],[0,1,2,3,4],"Delivered by a suitably trained workforce with integrated referral."],
+["Select sectors PHC should involve besides health:",["Agriculture","Education","Housing","Public works","Stock-exchange trading"],[0,1,2,3],"Also animal husbandry, food and industry."],
+["Select the three C’s of sound PHC:",["Completeness","Comprehensiveness","Continuity","Availability","Affordability"],[0,1,2],"The other eight are the A’s."],
+["Select Alma-Ata core activities:",["Immunization against major infectious diseases","Safe water and basic sanitation","Referral services","Promotion of food supply and proper nutrition","Cosmetic surgery"],[0,1,2,3],"Others: education, MCH and family planning, endemic disease control, treatment of common diseases, lab and essential drugs, training."],
+["Select the WHO strategies of PHC:",["Reducing excess mortality of poor populations","Reducing leading risk factors","Developing sustainable health systems","Developing an enabling policy and institutional environment","Expanding private hospital chains"],[0,1,2,3],"These are the four WHO strategies."],
+["Select roles of health personnel in community health:",["Immunization","Health education and promotion","Training health volunteers","Community needs assessment","Referral services","Transplant surgery"],[0,1,2,3,4],"Also family planning, outreach and disease control."]],
+[["Levels of care: match the description",["Primary health care","Secondary health care","Tertiary health care"],[
+["Closest to the people; first contact",0,"Provided by primary health centres."],
+["District hospitals; first referral level",1,"Secondary care."],
+["Super-specialist care in regional or central institutions",2,"Tertiary care also provides training."],
+["Most prevailing health problems are managed satisfactorily",0,"Primary care."],
+["More complex problems with curative services",1,"Secondary care."]]],
+["Requirements of sound PHC: match the definition",["Availability","Accessibility","Acceptability","Accountability","Completeness","Continuity"],[
+["Care can be obtained whenever people need it",0,"Availability."],
+["Geographic, economic and cultural reach",1,"Accessibility."],
+["Trust and confidentiality of shared information",2,"Acceptability."],
+["Review of financial records by certified accountants",3,"Accountability."],
+["Prevention through rehabilitation all addressed",4,"Completeness."],
+["Coordination among providers over time",5,"Continuity."]]]],
+[["A mother cannot reach the clinic because of distance and cost. Which PHC requirement is lacking?",["Assessability","Accessibility","Completeness","Continuity"],1,"Geographic and economic accessibility."],
+["A clinic treats a diabetic foot ulcer but offers no counselling, follow-up or rehabilitation. What is lacking?",["Completeness","Availability","Affordability","Accountability"],0,"Completeness covers prevention to rehabilitation."],
+["A patient sees different providers who never share records. Which requirement is lacking?",["Adequacy","Accessibility","Continuity","Assessability"],2,"Care must be coordinated among providers over time."],
+["Patients avoid a clinic because they fear staff will share their information. Which requirement is lacking?",["Acceptability","Availability","Adequacy","Appropriateness"],0,"Acceptability depends on trust and confidentiality."],
+["A ministry plans a PHC programme without consulting villagers. What is the BEST fix?",["Import more specialists","Involve people in planning and implementation","Build a tertiary hospital","Cut preventive services"],1,"Self-reliance and people’s involvement are core principles."],
+["A child with a complicated illness arrives at a health centre beyond its capacity. BEST action?",["Treat with whatever is available","Send home","Refer to the district hospital","Wait for the next outreach visit"],2,"District hospitals are the first referral level."],
+["A district has high child deaths among poor, marginalised communities. Which WHO PHC strategy applies?",["Reducing excess mortality of poor marginalised populations","Developing sustainable health systems","Building private clinics","Training lab technicians only"],0,"Target the major causes of mortality in disadvantaged groups."],
+["A water-borne disease outbreak occurs where sanitation is poor. BEST PHC approach?",["Treat cases only in clinics","Distribute leaflets only","Work with water, public works and housing sectors as well as health","Wait for the hospital"],2,"Inter-sectoral coordination is a PHC principle."]]],
+["Health Education",[
+["The usual sequence of health education goals is:",["Health status, behaviour, knowledge","Knowledge/skills, health behaviour, health status","Behaviour, status, knowledge","Drugs, behaviour, status"],1,"Improve knowledge and skills, so behaviour improves, so health status (outcomes) improves."],
+["Learning objectives describe:",["Hospital budgets","Knowledge, attitude or skill changes the education seeks to produce","Drug doses","Staff rotas"],1,"E.g. the client can describe 3 actions that ease the urge to smoke."],
+["Which is NOT one of the 4 A’s for individual education?",["Ask","Advise","Admit","Arrange"],2,"Ask, Advise, Assist, Arrange."],
+["Patients retain roughly what share of information given?",["10%","50%","90%","100%"],1,"About 50% retention is a recognised challenge."],
+["Which is part of the patient education process?",["Negotiation","Prescription","Isolation","Billing"],0,"Teaching, negotiation and motivation."],
+["The recommended teaching tip is:",["Lecture at length","Discuss, don’t lecture","Avoid questions","Use only medical terms"],1,"Also keep it simple and reinforce repeatedly."],
+["Relapse in behaviour change is:",["A sign of failure to abandon","Rare","Part of changing behaviour","A reason to stop education"],2,"Expect relapse and reinforce."],
+["About how many US adults were reported to have inadequate literacy skills?",["9 million","90 million","900 million","19 million"],1,"National Adult Literacy Survey figure quoted in the lecture."],
+["Printed health materials are usually written at about:",["3rd grade level","6th grade level","10th grade level","University level"],2,"Often above the reading level of many patients."],
+["Effective clinical communication should be:",["Culturally and linguistically appropriate","As technical as possible","Brief and without questions","Only written"],0,"Also pitched at the patient’s health literacy level."],
+["Which is a health education tool?",["Flip charts","CT scanner","Stethoscope","Insulin pump"],0,"Also pamphlets, videotapes, models, teaching boards, focused discussion."],
+["A key opportunity for individual health education is:",["The billing desk","The patient-provider encounter, including the clinical examination","Staff meetings","Pharmacy stock-taking"],1,"Others: group and one-on-one sessions."],
+["Which is a challenge in patient education?",["Lack of readiness for change","Too much trust","Short queues","Free drugs"],0,"Also literacy, language, culture and socio-economic level."],
+["Educating patients mainly helps to:",["Replace treatment","Increase adherence to treatment","Reduce staff","Avoid examination"],1,"It also promotes healthy living and prevents disease."],
+["Learner perceptions should be assessed:",["Never","Only at the end","Early, so activities can be adjusted","Only for children"],2,"Opinion rests on perceived relevance and interest."],
+["Health education is which element of PHC in this course?",["First","Third","Fifth","Eighth"],0,"Essential drugs is the eighth element."]],
+[["Select challenges in patient education:",["Lack of readiness for change","Literacy level","Language barriers","Cultural and spiritual beliefs","Patients who always agree"],[0,1,2,3],"Also circumstances, socio-economic level and 50% retention."],
+["Select recommended patient education tips:",["Discuss, don’t lecture","Respect cultural and spiritual beliefs","Keep it simple","Reinforce repeatedly","Lecture without asking questions"],[0,1,2,3],"Also ask what the patient understands and assess readiness."],
+["Select health education tools:",["Pamphlets and leaflets","Videotapes","Models","Flip charts","Prescription pads only"],[0,1,2,3],"Also teaching boards and focused discussion."],
+["Select reasons to educate patients:",["Promotes healthy living","Prevents or minimises disease","Increases adherence","Impacts health outcomes","Replaces medical treatment"],[0,1,2,3],"Education complements, not replaces, treatment."],
+["Select opportunities for health education:",["Group health education","One-on-one education","Patient-provider encounter","Billing office"],[0,1,2],"The clinical examination is a teaching moment."]],
+[["Individual education: match the step (usual meaning of the 4 A’s)",["Ask","Advise","Assist","Arrange"],[
+["Find out what the patient already understands",0,"Start from the patient’s understanding."],
+["Give clear, simple recommendations",1,"Keep it simple."],
+["Help the patient plan and build skills to change",2,"Support the change."],
+["Schedule follow-up and reinforcement",3,"Reinforcement is repeated."]]],
+["Health education goals: match the description",["Improve knowledge and skills","Improve health behaviour","Improve health status","Learning objective"],[
+["The final outcome of a programme",2,"Health status (outcomes)."],
+["The first goal, a means to change behaviour",0,"Knowledge and skills come first."],
+["Describes the knowledge, attitude or skill change expected",3,"Learning objective."],
+["Follows learning and precedes better outcomes",1,"Health behaviour."]]]],
+[["A low-literacy patient is given a dense leaflet. BEST action?",["Give a second leaflet","Use simple words, models or pictures and check understanding","Skip education","Tell the patient to read at home"],1,"Deliver at the patient’s health literacy level."],
+["A newly diagnosed hypertensive patient remembers little after a long lecture. BEST approach?",["Repeat the lecture louder","Ask what they understand, keep it simple and reinforce","Stop education","Write a long report"],1,"Discuss, don’t lecture."],
+["A patient refuses advice because of cultural beliefs. BEST response?",["Insist","Respect the beliefs and negotiate understanding","Discharge the patient","Ignore beliefs"],1,"Negotiation is part of the process."],
+["A smoker is not ready to quit. BEST step?",["Assess readiness for change and keep the door open","Pressure harder","Refuse care","Give a leaflet only"],0,"Readiness shapes the approach."],
+["A patient relapses after quitting smoking. BEST response?",["Declare failure","Treat relapse as part of change and reinforce","Blame the patient","Stop follow-up"],1,"Reinforcement, reinforcement, reinforcement."],
+["A clinic wants to teach many mothers handwashing at once. BEST format?",["Group health education with models or flip charts","Private letters","Only a poster in storage","Skip teaching"],0,"Group sessions are an education opportunity."]]],
+["Nutrition and Food Supply",[
+["The body’s chief source of energy is:",["Proteins","Carbohydrates","Vitamins","Minerals"],1,"Carbohydrates."],
+["Energy provided by 1 g of fat is:",["4 calories","7 calories","9 calories","12 calories"],2,"Fat 9; protein 4; carbohydrate 4."],
+["Energy provided by 1 g of protein is:",["4 calories","9 calories","2 calories","0 calories"],0,"Protein and carbohydrate both give 4 per gram."],
+["How many amino acids are important to the human body?",["9","11","20","30"],2,"Nine cannot be made by the body; 11 can."],
+["Complete proteins come from:",["Animal foods and soy","Rice only","Fruits","Vegetable oils"],0,"Plant foods are incomplete and must be paired, e.g. beans and rice."],
+["Fat-soluble vitamins:",["Are not stored","Are stored in fat and can build up dangerously","Dissolve only in water","Are minerals"],1,"Water-soluble vitamins are not stored."],
+["Which sugar is found in milk?",["Glucose","Fructose","Galactose","Sucrose"],2,"Glucose: blood; fructose: fruit; sucrose: table sugar."],
+["Hydrogenation:",["Adds hydrogen to unsaturated fats, making them more saturated and solid","Removes cholesterol","Adds vitamins","Converts protein to fat"],0,"Used in margarine sticks."],
+["Fatty acids in plant triglycerides are mostly:",["Saturated","Unsaturated (tropical oils are an exception)","Essential minerals","Cholesterol"],1,"Animal triglycerides are saturated."],
+["Which mineral is essential for thyroid hormones?",["Zinc","Iron","Iodine","Fluoride"],2,"Sources: seafood and iodised salt."],
+["Which mineral transports oxygen as part of blood and muscle?",["Iron","Calcium","Selenium","Chloride"],0,"Sources: liver, red meat, egg yolk, legumes."],
+["Which mineral supports wound healing and taste sensation?",["Zinc","Iodine","Potassium","Magnesium"],0,"Sources: meat, liver, eggs, oysters."],
+["Water makes up about what share of body weight?",["20-25%","40-45%","70-75%","95%"],2,"Blood is about 90% water."],
+["Malnutrition is:",["Eating too fast","Lack of the right proportions of nutrients over an extended period","One missed meal","Only undernutrition"],1,"Deficiency disease: failure to meet nutrient needs."],
+["The major minerals by amount present include:",["Calcium, phosphorus, magnesium","Selenium, zinc, copper","Iodine, fluoride, chromium","Manganese, molybdenum"],0,"The rest are needed in smaller amounts."],
+["Which group does NOT provide calories?",["Proteins","Carbohydrates","Fats","Vitamins"],3,"Only proteins, carbohydrates and fats have calories."]],
+[["Select the six classes of nutrients:",["Carbohydrates","Proteins","Fats","Vitamins","Minerals","Water","Calories"],[0,1,2,3,4,5],"Calories are a unit of energy, not a nutrient."],
+["Select variables that affect nutrient needs:",["Age","Gender","Activity level","Climate","Health","Shoe size"],[0,1,2,3,4],"Also state of nutrition."],
+["Select nutrients that provide calories:",["Proteins","Carbohydrates","Fats","Water","Vitamins"],[0,1,2],"Water, vitamins and minerals give none."],
+["Select groups at risk of low iron:",["Young children and early teens","Women with heavy menses","Women with multiple pregnancies","People with ulcers or intestinal disease causing bleeding","Healthy men who eat red meat"],[0,1,2,3],"Per the minerals slide."],
+["Select simple carbohydrates:",["Glucose","Fructose","Galactose","Sucrose","Starch"],[0,1,2,3],"Starches are complex carbohydrates."],
+["Select water-soluble vitamins:",["Vitamin C","Vitamin B12","Folic acid","Thiamin","Vitamin A"],[0,1,2,3],"The B-complex and vitamin C are not stored."]],
+[["Minerals: match the function",["Calcium","Iodine","Iron","Zinc","Potassium","Fluoride"],[
+["Thyroid hormone production",1,"Iodine."],
+["Oxygen transport in blood and muscle",2,"Iron."],
+["Major constituent of bone and teeth",0,"Calcium."],
+["Wound healing and taste sensation",3,"Zinc."],
+["Resistance to dental cavities",5,"Fluoride."]]],
+["Simple sugars: match the source",["Glucose","Fructose","Galactose","Sucrose"],[
+["Found in blood",0,"Glucose."],
+["Found in fruit",1,"Fructose."],
+["Found in milk",2,"Galactose."],
+["Table sugar",3,"Sucrose."]]],
+["Energy per gram: match the nutrient",["4 calories per gram","9 calories per gram","No calories"],[
+["Protein",0,"4 per gram."],
+["Carbohydrate",0,"4 per gram."],
+["Fat",1,"9 per gram."],
+["Vitamins",2,"They provide no calories."]]]],
+[["A child eats only rice daily. How can the protein quality improve BEST?",["More rice","Pair rice with beans","Add sugar","Drink more tea"],1,"Plant proteins are incomplete; pair two foods such as beans and rice."],
+["A woman with heavy menses is pale and tired. Which mineral intake matters most?",["Iron","Fluoride","Sodium","Chromium"],0,"Sources: liver, red meat, legumes, dark green vegetables."],
+["An inland community has no seafood or iodised salt. Which deficiency is a risk?",["Iodine","Vitamin C","Zinc","Potassium"],0,"Iodine is needed for thyroid hormones."],
+["A person takes very large doses of fat-soluble vitamins. What is the concern?",["They are lost immediately","They are stored in body fat and can build up dangerously","They turn into protein","No concern"],1,"Water-soluble vitamins are not stored."],
+["An athlete trains in hot weather. Which variable raises nutrient and fluid needs?",["Climate and activity level","Shoe size","Hair colour","Handedness"],0,"Age, gender, activity, climate, health and nutrition state all matter."],
+["A meal has 10 g protein, 20 g carbohydrate and 5 g fat. About how many calories?",["135","165","245","295"],1,"10x4 + 20x4 + 5x9 = 40 + 80 + 45 = 165."]]],
+["Protein Energy Malnutrition",[
+["Why is PEM more common in children?",["Low nutrient requirement","High nutrient requirement per unit weight and dependence on adults for food","Independence in feeding","Slow growth"],1,"Growth is rapid, especially in the first 6 months."],
+["Nutritional status is assessed:",["Only by weight","Only by diet history","Clinically, anthropometrically and biochemically","Only by blood group"],2,"Three approaches."],
+["Which index reflects long-term, cumulative undernutrition?",["Weight for height","Height for age","Skin-fold thickness","Skull circumference"],1,"Height for age shows the cumulative effect over the child’s life."],
+["Weight for age reflects:",["Only recent nutrition","Only genetics","Combined recent and longer-term nutrition","Only height"],2,"Weight for height reflects recent experience."],
+["WHO: marasmus is weight below what share of expected, without oedema?",["40%","60%","80%","90%"],1,"Below 60%, no oedema."],
+["Kwashiorkor is weight of what share of expected, with oedema?",["60-80%","Below 40%","90-100%","Above 100%"],0,"Marasmic kwashiorkor is below 60% with oedema."],
+["In children under 5, PEM is:",["Rare","A leading cause of death","Always mild","Only in adults"],1,"It affects all age groups, especially disadvantaged communities."],
+["Kwashiorkor is an African word meaning:",["Disease of the displaced child","Skin and bones","Swollen belly","Starvation"],0,"A child deprived of adequate nutrition."],
+["Kwashiorkor is mostly seen at:",["Birth to 3 months","1 to 3 years, around complete weaning","5 to 7 years","Adolescence"],1,"When completely weaned from the breast."],
+["The three essential signs of kwashiorkor are:",["Cough, rash, diarrhoea","Oedema, growth failure, mental changes","Goitre, rickets, anaemia","Fever, wasting, jaundice"],1,"Oedema usually starts in the feet."],
+["Hair in kwashiorkor is:",["Thick and black","Unchanged","Coppery red, thin and easily plucked","Curly and strong"],2,"It loses its sheen."],
+["Marasmus is common below the age of:",["6 months","2 years","5 years","10 years"],1,"The child may be too weak to cry."],
+["Which is typical of marasmus?",["Moon face","Oedema","Dermatosis","Old man or monkey face"],3,"Extreme wasting with loose skin and no oedema."],
+["Serum albumin in kwashiorkor is:",["Low","Normal","High","Absent"],0,"In marasmus it is normal or slightly decreased."],
+["The first step in treating severe PEM with diarrhoea is:",["High-protein feeding","Correction of dehydration with ORS","Surgery","Stopping all feeds"],1,"IV fluids only for severe dehydration."],
+["Treatment diet energy is:",["20-30 kcal/kg","50-60 kcal/kg","170-200 kcal/kg","500 kcal/kg"],2,"Protein 3-4 g/kg."],
+["Treatment diet protein is:",["0.5 g/kg","3-4 g/kg","10 g/kg","20 g/kg"],1,"Larger than normal."],
+["The Applied Nutrition Programme was launched in:",["1963","1970","1995","2000"],0,"Through the Community Development Department."]],
+[["Select the clinical forms of PEM:",["Kwashiorkor","Marasmus","Marasmic kwashiorkor","Underweight","Stunting"],[0,1,2],"Underweight, wasting and stunting are sub-clinical forms."],
+["Select features of kwashiorkor:",["Oedema","Growth failure","Mental changes","Moon face","Hair changes","Skin hanging loosely over the buttocks"],[0,1,2,3,4],"Loose skin folds are marasmus."],
+["Select features of marasmus:",["Extreme muscle wasting","Loose hanging skin folds","Old man or monkey face","Absolute weakness","Pitting oedema of the feet"],[0,1,2,3],"Oedema is absent in marasmus."],
+["Select complications of PEM:",["Infection without fever","Hypoglycaemia","Hypothermia","Heart failure","Vitamin A deficiency blindness","Permanent overgrowth"],[0,1,2,3,4],"Also permanent stunting and developmental delay."],
+["Select measures that prevent PEM:",["Improve water supply","Proper sanitation","Health education","Immunization","Stop breastfeeding early"],[0,1,2,3],"Also supervision of feeding."],
+["Select anthropometric techniques:",["Weight for age","Height for age","Weight for height","Mid-upper arm circumference","Serum albumin"],[0,1,2,3],"Serum albumin is biochemical."]],
+[["Kwashiorkor or marasmus: match the feature",["Kwashiorkor","Marasmus","Marasmic kwashiorkor"],[
+["Oedema with weight 60-80% of expected",0,"Kwashiorkor."],
+["Weight below 60%, no oedema",1,"Marasmus."],
+["Skin and bones plus oedema",2,"Features of both."],
+["Hair coppery red and easily plucked",0,"Kwashiorkor."],
+["Old man face with skin hanging over the buttocks",1,"Marasmus."],
+["Serum albumin normal or slightly decreased",1,"Marasmus."]]],
+["Feeding programmes: match the description",["Mid Day Meal Programme","Special Nutrition Programme","Pradhan Mantri’s Gramodaya Yojana","Balwadi Feeding Programme","Composite Nutrition Programme","Applied Nutrition Programme"],[
+["Launched 1995 to raise primary school enrolment and nutrition",0,"Run by the Department of Education."],
+["300 kcal and 10 g protein for children, 300 days a year",1,"Launched 1970-71."],
+["50% allocation goes to rural connectivity",2,"Annual Plan 2000-01."],
+["Preschool children: feeding, check-ups, immunization, socialisation",3,"Through voluntary organisations."],
+["Core was nutrition education and demonstration feeding",4,"Five components."],
+["1963: produce body-building and protective foods",5,"Educates rural people to improve food supply."]]]],
+[["A recently weaned 2-year-old has swollen feet, is irritable and has reddish thin hair. Most likely diagnosis?",["Marasmus","Kwashiorkor","Rickets","Goitre"],1,"Oedema, mental changes and hair change."],
+["An 8-month-old is extremely thin, with a weak cry, loose skin over the buttocks and no oedema. Diagnosis?",["Marasmus","Kwashiorkor","Marasmic kwashiorkor","Normal child"],0,"Extreme wasting without oedema."],
+["A severely malnourished child has profuse diarrhoea. FIRST step?",["Start a high-protein diet","Correct dehydration with ORS","Give iron only","Discharge"],1,"IV fluids only in severe dehydration."],
+["A child with severe PEM is recovering and being discharged. BEST advice to the mother?",["Supervised cooking and parental education to prevent new episodes","Stop all follow-up","Stop breastfeeding","Only buy supplements"],0,"Follow-up phase includes supervising the mother in cooking."],
+["A severely malnourished child has no fever, low temperature and normal WBC count, and looks unwell. BEST action?",["Assume no infection","Suspect subtle infection and start antibiotics","Wait for fever","Give no treatment"],1,"Infection may show without fever or leucocytosis."],
+["A district wants to prevent PEM among under-5s. BEST package?",["Water, sanitation, immunization, health education and feeding supervision","Hospital beds only","Cosmetic clinics","Remove nutrition education"],0,"Improve nutrition and reduce infection together."]]],
+["Concepts of Prevention and Control",[
+["Which level was added later to the three traditional levels?",["Quaternary","Primordial","Population","Clinical"],1,"Primordial prevention."],
+["Primordial prevention aims to:",["Inhibit the emergence of risk factors","Treat latent disease","Rehabilitate","Screen adults"],0,"For populations where risk factors have not yet appeared."],
+["The main intervention in primordial prevention is:",["Surgery","Individual and mass education","Chemoprophylaxis","Isolation"],1,"Discourage children from adopting harmful lifestyles."],
+["Action taken before disease onset that removes the possibility of its occurrence is:",["Secondary prevention","Tertiary prevention","Primary prevention","Rehabilitation"],2,"Health promotion and specific protection."],
+["Primary prevention intervenes in which phase?",["Pre-pathogenesis","Clinical","Disability","Death"],0,"Before the agent affects the host."],
+["Health promotion is:",["Screening for disease","The process of enabling people to increase control over determinants of health","Rehabilitation","Drug treatment"],1,"Thereby improving their health."],
+["Which is specific protection?",["Immunization","Screening","Physiotherapy","Vocational training"],0,"Also chemoprophylaxis and protection against occupational hazards."],
+["A strategy directed at the whole population irrespective of individual risk is:",["High-risk strategy","Population (mass) strategy","Case finding","Rehabilitation"],1,"Even a small shift in average blood pressure reduces cardiovascular disease."],
+["The high-risk strategy aims to:",["Reach everyone equally","Bring preventive care to individuals at special risk","Eradicate disease","Replace screening"],1,"Requires detecting high-risk individuals."],
+["The main interventions of secondary prevention are:",["Early diagnosis and adequate treatment","Education only","Vocational training","Housing policy"],0,"It halts disease at the incipient stage."],
+["Screening tests are an example of:",["Primordial prevention","Primary prevention","Secondary prevention","Tertiary prevention"],2,"Seeking out unrecognised disease."],
+["Any loss or abnormality of structure or function is:",["Handicap","Impairment","Disability","Rehabilitation"],1,"Impairment, then disability, then handicap."],
+["A restriction in the ability to perform an activity in a normal manner is:",["Disability","Impairment","Handicap","Control"],0,"Disability."],
+["A disadvantage that limits fulfilment of a normal role is:",["Impairment","Disability","Handicap","Surveillance"],2,"Handicap."],
+["The only disease eradicated to date is:",["Polio","Smallpox","Measles","Diphtheria"],1,"Per the lecture."],
+["Elimination refers to:",["Worldwide extermination","Interruption of transmission in a geographic region","Routine measurement","Treatment only"],1,"E.g. measles, polio and diphtheria in large regions."],
+["Surveillance is:",["One-time survey","Continuous scrutiny of factors determining occurrence and distribution of disease","Treatment","Vaccination"],1,"It gives trends, feedback and timely warning."],
+["The four C’s of infectious disease control are:",["Cases, contacts, carriers, community","Cost, care, cure, cover","Cough, cold, cyst, cough","Clinics, charts, codes, courts"],0,"Control of infectious diseases."]],
+[["Select determinants of successful prevention:",["Knowledge of causation","Dynamics of transmission","Identification of risk factors and groups","Availability of prophylactic or early detection measures","Continuous evaluation","Absence of any organisation"],[0,1,2,3,4],"Also an organisation to apply the measures."],
+["Select specific protection measures:",["Immunization","Chemoprophylaxis","Specific nutrient supplementation","Protection against occupational hazards","Control of environmental hazards","Screening for latent disease"],[0,1,2,3,4],"Screening is secondary prevention."],
+["Select the types of rehabilitation:",["Medical","Vocational","Social","Psychological","Surgical"],[0,1,2,3],"Coordinated to retrain to the highest functional ability."],
+["Select what disease control aims to reduce:",["Incidence","Duration","Physical and psychosocial effects","Financial burden","Population size"],[0,1,2,3],"Ongoing operations."],
+["Select objectives of surveillance:",["Information on new and changing trends","Feedback to modify policy and the system","Timely warning of public health disasters","Punishing patients"],[0,1,2],"Per the lecture."],
+["Select the preventable-cause factors (BEINGS):",["Biological and behavioural","Environmental","Immunologic","Nutritional","Genetic","Astrological"],[0,1,2,3,4],"Plus services, social and spiritual factors."]],
+[["Leavell’s levels: match the description",["Primordial","Primary","Secondary","Tertiary"],[
+["Pre-disease: health promotion and specific protection",1,"Primary."],
+["Latent disease: pre-symptomatic diagnosis and treatment",2,"Secondary."],
+["Symptomatic disease: disability limitation",3,"Tertiary."],
+["Discouraging children from harmful lifestyles",0,"Primordial."],
+["Rehabilitation of late symptomatic disease",3,"Tertiary."]]],
+["Match the term to its definition",["Impairment","Disability","Handicap","Rehabilitation"],[
+["Any loss or abnormality of structure or function",0,"Impairment."],
+["Restriction in performing an activity in a normal manner",1,"Disability."],
+["Disadvantage limiting a normal role in the community",2,"Handicap."],
+["Coordinated medical, social, educational and vocational retraining",3,"Rehabilitation."]]],
+["Control terms: match the description",["Control","Regional elimination","Eradication","Surveillance","Monitoring"],[
+["Ongoing operations reducing incidence, duration and effects",0,"Control."],
+["Interruption of transmission in a large geographic area",1,"Precursor of eradication."],
+["All-or-none worldwide termination of transmission",2,"Only smallpox so far."],
+["Continuous scrutiny of determinants of disease",3,"Surveillance."],
+["Routine measurements, e.g. air pollution or water quality",4,"Monitoring."]]]],
+[["A school campaign discourages children from taking up smoking and unhealthy eating. Which level?",["Primordial prevention","Secondary prevention","Tertiary prevention","Rehabilitation"],0,"Prevents risk factors from emerging."],
+["A vaccination campaign is run in a district. Which level?",["Primary prevention (specific protection)","Secondary prevention","Tertiary prevention","Control only"],0,"Before disease onset."],
+["A programme screens adults and finds latent hypertension. Which level?",["Primary","Secondary","Tertiary","Primordial"],1,"Presymptomatic diagnosis and treatment."],
+["A stroke patient receives physiotherapy and vocational retraining. Which level?",["Primordial","Primary","Secondary","Tertiary (rehabilitation)"],3,"Limit disability and restore function."],
+["A national campaign reduces salt intake for everyone to lower average blood pressure. Which strategy?",["High-risk strategy","Population (mass) strategy","Case finding","Eradication"],1,"Directed at the whole population."],
+["During an outbreak, officers trace and observe people exposed to a case. Which of the four C’s?",["Cases","Contacts","Carriers","Community"],1,"Contacts: epidemiological observation and follow-up."]]],
+["Health Legislation and International Health",[
+["Which is NOT a priority health problem listed in the lecture?",["Child health","Maternal health and reproductive health services","Control of communicable diseases","Cosmetic dentistry"],3,"Also NCD research, national data and surveillance."],
+["How many basic legal sources of public health law does the lecture list?",["Three","Four","Five","Seven"],2,"Constitutions, international agreements, legislation, regulations, case law."],
+["Which source requires all government health action to respect individual rights?",["Constitutions","Regulations","Case law","Ordinances"],0,"Action must be consistent with constitutional authority and protections."],
+["The legislative branch creates policies and distributes public funds by enacting:",["Court rulings","Treaties","Statutes (ordinances at local level)","Executive orders only"],2,"Legislation."],
+["Regulations are issued by the:",["Executive branch, under authority delegated by the legislature","Judiciary","United Nations","Patients’ groups"],0,"Delegated through statutes."],
+["The judicial branch resolves disputes and interprets laws. This is:",["Legislation","Regulation","Case law","Constitution"],2,"It balances community needs with individual rights."],
+["Local boards of health are:",["Courts","Administrative bodies whose members are appointed or elected","Legislatures","Charities"],1,"They guide and oversee public health services locally."],
+["Which is NOT a core function of the IHR?",["Detect","Inform","Respond","Privatise"],3,"Prevent, detect, inform, respond, with facilitate at the centre."],
+["Which is NOT a section of the Sudan public health law?",["Communicable and infectious diseases and reporting","Maternal and Child Health","Health Research Council","Military conscription"],3,"Eight sections in total."],
+["Which was among Sudan’s main outbreaks from 2006 to 2011?",["Smallpox","Rift Valley fever","Plague of 1348","Polio eradication"],1,"Also CCHF, dengue, measles, diphtheria, yellow fever, viral hepatitis, meningitis."],
+["How many sections does the Sudan public health law contain?",["4","6","8","12"],2,"From preliminary provisions to general provisions."]],
+[["Select the legal sources of public health law:",["Constitutions","International agreements","Legislation","Regulations","Case law","Social media posts"],[0,1,2,3,4],"Five basic sources."],
+["Select the priority health problems listed:",["Child health","Maternal and reproductive health","Control of communicable diseases","NCD research, national data and surveillance","Elective cosmetic procedures"],[0,1,2,3],"Per the lecture."],
+["Select outbreaks that occurred in Sudan 2006-2011:",["Rift Valley fever","CCHF","Measles","Dengue fever","Bacterial meningitis","Smallpox"],[0,1,2,3,4],"Smallpox has been eradicated."],
+["Select sections of the Sudan public health law:",["Preliminary Provisions","National Health Council and General Coordination","Communicable diseases and reporting","Maternal and Child Health","Rights of beneficiaries of public health services","Military procurement"],[0,1,2,3,4],"Also Health Research Council, blood transfusion, general provisions."]],
+[["Sources of public health law: match the description",["Constitutions","International agreements","Legislation","Regulations","Case law"],[
+["Courts interpret laws, balancing community needs with individual rights",4,"Judicial branch."],
+["Executive rules under delegated authority",3,"Regulations."],
+["Statutes enacted by the legislative branch",2,"Ordinances at local level."],
+["Treaties requiring domestic laws",1,"International agreements."],
+["All government action must be consistent with protection of individual rights",0,"Constitutions."]]],
+["IHR core functions: match the meaning",["Prevent","Detect","Inform","Respond"],[
+["Reduce risk before an event occurs",0,"Prevent."],
+["Identify events early through surveillance",1,"Detect."],
+["Share information with partners and WHO",2,"Inform."],
+["Act to control the event",3,"Respond."]]]],
+[["A court settles a dispute on quarantine, balancing community needs and individual rights. Which source?",["Case law","Regulations","Constitutions","Treaties"],0,"Judicial branch."],
+["The ministry issues detailed rules using authority delegated by statute. Which source?",["Case law","Regulations","International agreements","Legislation"],1,"Executive branch regulations."],
+["A country signs a treaty that needs domestic laws on outbreak notification. Which source?",["International agreements","Case law","Local ordinances","Regulations"],0,"May require creation of domestic laws."],
+["Surveillance officers identify a cluster of measles cases. Which IHR core function?",["Detect","Prevent","Facilitate","Privatise"],0,"Then inform and respond."],
+["A proposed health law would violate protected individual rights. What is the key test?",["Whether it is cheap","Whether it is consistent with constitutional authority and protections","Whether it is popular","Whether it is long"],1,"All government action must be constitutionally consistent."]]],
+["IMNCI",[
+["The first step of IMNCI case management is:",["Assess","Classify","Counsel","Follow up"],0,"Assess the young infant or child."],
+["The second step is:",["Provide follow-up","Classify the illness","Counsel the mother","Discharge"],1,"Classify the illness."],
+["After classification, the next step is:",["Identify treatment","Assess again","Provide follow-up","Close the case"],0,"Identify and give treatment."],
+["Step D is:",["Assess","Counsel the mother","Classify","Identify treatment"],1,"Counselling the mother."],
+["The last step of case management is:",["Provide follow-up","Classify","Assess","Counsel"],0,"Step E."],
+["The IMCI strategy was endorsed by Sudan’s Federal Ministry of Health in:",["1978","November 1996","2000","2004"],1,"The introduction phase."],
+["The National IMCI Steering Committee was established by:",["Ministerial decree","A donor","A court","A university"],0,"In May 1997."],
+["The first central-level IMCI case management course for doctors lasted:",["1 day","5 days","11 days","30 days"],2,"Conducted in December 1997."],
+["IMCI training materials were translated into Arabic for:",["Medical assistants","Specialist surgeons","Pharmacists only","Donors"],0,"To train medical assistants."],
+["Expansion to new districts and governorates began in:",["1996","1997","2000","2010"],2,"IMCI entered pre-service medical education in April 2000."],
+["The correct order of Sudan’s IMCI phases is:",["Expansion, introduction, early implementation","Introduction, early implementation, expansion","Early implementation, expansion, introduction","Introduction, expansion, early implementation"],1,"Per the timeline."],
+["The first step in district-level implementation is:",["One-day IMCI orientation workshop","Supervision","Follow-up after training","Selecting a community"],0,"Then a state-level IMCI committee."],
+["A medical student IMCI manual was developed in:",["1997","2002","1999","2010"],1,"During the expansion phase."]],
+[["Select the steps of IMNCI case management:",["Assess","Classify the illness","Identify treatment","Counsel the mother","Provide follow-up","Discharge without advice"],[0,1,2,3,4],"Five steps, A to E."],
+["Select the phases of IMCI in Sudan:",["Introduction","Early implementation","Expansion","Closure"],[0,1,2],"Three phases."],
+["Select district implementation steps:",["One-day orientation workshop","State-level IMCI committee","Training of trainers","Collection of baseline data","Supervision","Banning follow-up visits"],[0,1,2,3,4],"Plus training centre assessment and facility needs assessment."],
+["Select expansion-phase milestones:",["IMCI in pre-service medical education","Medical student IMCI manual","IMCI health facility survey","Draft situation analysis for a National Child Health Policy","Abolition of the Steering Committee"],[0,1,2,3],"2000 to 2004."]],
+[["IMNCI case management: match the step (usual content)",["Assess","Classify the illness","Identify treatment","Counsel the mother","Provide follow-up"],[
+["Ask the history and examine for danger signs",0,"Step A."],
+["Decide the severity category of the illness",1,"Step B."],
+["Choose the needed treatment or referral",2,"Step C."],
+["Teach home care and when to return",3,"Step D."],
+["Recheck the child after treatment",4,"Step E."]]],
+["Sudan IMCI phases: match the activity",["Introduction","Early implementation","Expansion"],[
+["Steering Committee established by ministerial decree",0,"May 1997."],
+["Planning and adaptation workshop",1,"May 1997."],
+["Adaptation of clinical guidelines completed",1,"November 1997."],
+["IMCI introduced into pre-service medical education",2,"April 2000."],
+["IMCI health facility survey",2,"March-April 2003."],
+["Federal Ministry endorsed the strategy",0,"November 1996."]]]],
+[["A nurse meets a sick young infant. What comes FIRST?",["Counsel the mother","Assess the infant for danger signs","Provide follow-up","Discharge"],1,"Assess, then classify."],
+["After classifying a child’s illness, what is the next step?",["Identify and give the needed treatment","Close the file","Wait a week","Skip treatment"],0,"Step C."],
+["A mother is going home with treatment for her child. BEST step?",["Counsel her on giving treatment and when to return","Say nothing","Give no instructions","Reassess for an hour"],0,"Step D."],
+["A state starts IMCI in a new locality. BEST first step?",["One-day orientation workshop and a state IMCI committee","Supervision visits","Follow-up after training","Close the programme"],0,"Then training of trainers and baseline data."],
+["A child returns two days after treatment for review. Which step is this?",["Assess only","Provide follow-up","Classify only","Counsel only"],1,"Step E."]]],
+["Maternal and Child Health",[
+["A village health guide is trained in PHC for:",["1 week","1 month","3 months","1 year"],2,"To give simple mother-child and family planning services."],
+["Dais are trained for:",["One month","Three months","One year","Five years"],0,"Safe, hygienic antenatal, natal and postnatal services."],
+["The village health post is manned by:",["Specialists","A village health guide and a trained dai","Nurse anaesthetists","District officers"],1,"Village level in rural areas."],
+["The sub-centre is manned by:",["Multipurpose health workers (male and female)","Specialists","Village dais only","Pharmacists"],0,"Rural MCH level above the village health post."],
+["Which is a sub-centre MCH function?",["Registration of all pregnant women","Specialist surgery","Planning district budgets","Running a blood bank"],0,"Also antenatal and postnatal care, immunization, nutrition education."],
+["Coordinating the work of all sub-centres is a function of the:",["Village health post","Primary health centre","School","Pharmacy"],1,"Also compiling performance reports."],
+["A community health centre is staffed by how many specialists?",["One","Two","Four","Ten"],2,"Plus 21 health personnel including 7 nurse midwives."],
+["A community health centre serves as the:",["First referral unit","Village post","Home visit team","School clinic"],0,"It provides specialist services for mothers and children."],
+["Sudan’s National Acceleration Plan for MCH was launched on:",["28 August 2013","1 January 2000","1978","12 March 2020"],0,"By the Federal Ministry of Health with WHO, UNICEF and UNFPA."],
+["Sudan was the first of how many high-burden countries in the Region to launch such a plan?",["5","10","20","50"],1,"In line with the Dubai Declaration."],
+["Under-5 mortality in Sudan declined by what between 1990 and 2010?",["3%","11%","33%","90%"],2,"Neonatal mortality fell by 11%."],
+["Neonatal mortality in Sudan declined by what between 1990 and 2010?",["11%","33%","50%","2%"],0,"Smaller than the under-5 decline."],
+["Which is a non-government provider of urban MCH?",["Voluntary organisations and charitable trusts","Village health post","Sub-centre","Dai"],0,"Also nursing homes and private practitioners."],
+["The Dubai Declaration was adopted in:",["January 2013","1978","2000","2020"],0,"It underlies the acceleration plan."]],
+[["Select services for eligible couples:",["Prevention of pregnancy","Safe abortion","Prevention and treatment of RTI/STD","Cosmetic surgery"],[0,1,2],"Per the MCH lecture."],
+["Select sub-centre MCH functions:",["Contacting eligible couples and motivating small family norms","Registration of all pregnant women","Essential antenatal and postnatal care","Immunization of mothers and children","Ensuring safe delivery through a trained birth attendant","Specialist surgery"],[0,1,2,3,4],"Also nutrition and health education."],
+["Select PHC-level MCH functions:",["Planning, organising and implementing MCH programmes","Coordinating all sub-centres","Compiling performance reports","Intersectoral coordination","Training and continuing education","Neurosurgery"],[0,1,2,3,4],"Plus all sub-centre services."],
+["Select urban MCH providers:",["District family welfare units","District and state hospitals","Urban MCH centres and maternity homes","Urban family welfare centres","Village health post"],[0,1,2,3],"Village health posts are rural."]],
+[["MCH service levels: match the description",["Village health post","Sub-centre","Primary health centre","Community health centre"],[
+["Village health guide and trained dai",0,"Rural village level."],
+["Multipurpose workers register all pregnant women",1,"Sub-centre."],
+["Coordinates sub-centres and compiles MCH reports",2,"PHC."],
+["Four specialists, seven nurse midwives; first referral unit",3,"CHC."],
+["Dais trained for one month to give safe hygienic services",0,"Village post."],
+["Ensures safe delivery through a trained birth attendant",1,"Sub-centre."]]],
+["Match the figure",["3 months","1 month","33%","11%","28 August 2013"],[
+["Training of a village health guide",0,"PHC training."],
+["Training of a dai",1,"Hygienic delivery services."],
+["Fall in under-5 mortality, 1990-2010",2,"Sudan."],
+["Fall in neonatal mortality, 1990-2010",3,"Sudan."],
+["Launch of the MCH acceleration plan",4,"Sudan."]]]],
+[["A village has only a village health post. Which staff are trained for safe hygienic delivery services?",["Trained dai","Specialist surgeon","Pharmacist","Driver"],0,"Dais are trained for one month."],
+["A sub-centre worker finds unregistered pregnant women. BEST action?",["Ignore them","Register them and give antenatal care","Send them to the capital","Wait for delivery"],1,"Registration of all pregnant women is a sub-centre function."],
+["A PHC officer must gather MCH performance reports from sub-centres. Which function?",["PHC-level compilation of reports","Village dai duty","School records","Private practice"],0,"PHC coordinates sub-centres and compiles reports."],
+["A rural woman has a complication beyond the sub-centre. Where should she be referred?",["Community health centre (first referral unit)","Village health post","Home dai","Pharmacy"],0,"CHC offers specialist services."],
+["An urban woman seeks family planning services. Which provider fits?",["Urban family welfare centre","Village health post","Dai","School nurse"],0,"Urban MCH providers include family welfare centres."]]],
+["School Health",[
+["School health records should be:",["Complete, accurate and continuous","Verbal only","Destroyed yearly","Kept secret from staff"],0,"They guide need-based services."],
+["School health records are also important for:",["Legal and administrative purposes","Advertising","Sports ranking","Fees"],0,"And to evaluate services."],
+["Which is NOT part of school health records?",["Identification data","Personal and family health history","Findings of physical examination","The family’s bank balance"],3,"Also screening results, services rendered and prognosis."],
+["First aid facilities should follow the standards of:",["St. John Ambulance Association","A bank","A sports club","A hotel"],0,"As laid down for school first aid."],
+["If the school health nurse is absent, first aid should be given by:",["Teachers","Nobody","Students only","Visitors"],0,"Teachers should be able to provide it."],
+["Children with marked disabilities like blindness or deafness should be trained in:",["Special institutions","Normal classes only","Home alone","Hospitals permanently"],0,"Rehabilitative services."],
+["Children with minor defects may be kept in:",["Normal schools","Prisons","Special hospitals","No school"],0,"With increasing attention from teachers and health workers."],
+["Maladjustment can lead to:",["Truancy, juvenile delinquency and drug addiction","Better grades","Immunity","Weight gain only"],0,"Guidance and counselling should be available."],
+["The crucial key element of school health services is:",["Health education","Cafeteria","Sports day","Library"],0,"It creates awareness and promotes change."],
+["The ultimate aim of school health education is to help students develop:",["Self-reliance, civic sense and social responsibility","Exam scores only","Dependence on teachers","Fashion sense"],0,"And quality of life."],
+["Immunization status should be checked:",["At admission","At graduation","Never","Only in adulthood"],0,"To find out whether the schedule was completed."],
+["With unclear DPT history, two DT doses are given 4 weeks apart at age:",["5-6 years","1 year","20 years","40 years"],0,"Per the lecture."],
+["Which is a health education method?",["Role play","Punishment","Silence","Examinations only"],0,"Also discussion, demonstration, competitions, group projects."]],
+[["Select what school health records include:",["Identification data","Personal and family health history","Physical and medical examination findings","Routine investigation and screening findings","Services rendered and prognosis","Parents’ salaries"],[0,1,2,3,4],"Per the lecture."],
+["Select health education content areas:",["Personal hygiene","Environmental health","Nutrition","Prevention of communicable and non-communicable diseases","Stock trading"],[0,1,2,3],"Per the lecture."],
+["Select health education methods:",["Discussions","Demonstrations","Problem solving","Role play","Competitions and group projects","Silent lectures only"],[0,1,2,3,4],"Pitched to students’ maturity and pace."],
+["Select outcomes of maladjustment:",["Truancy","Juvenile delinquency","Drug addiction","Improved attendance"],[0,1,2],"Hence guidance and counselling."]],
+[["School health services: match the description",["Therapeutic services","Rehabilitative services","School health records","Promotion of mental health","Health education","Immunization"],[
+["First aid and emergency care for injuries or falls",0,"Therapeutic."],
+["Children with blindness or deafness trained in special institutions",1,"Rehabilitative."],
+["Complete, accurate and continuous documents also used for legal purposes",2,"Records."],
+["Guidance and counselling against truancy and delinquency",3,"Mental health."],
+["Creates awareness, develops motivation, promotes behaviour change",4,"Health education."],
+["Check status at admission; DT if DPT history unclear",5,"Immunization."]]],
+["Disabilities: where should the child be placed?",["Special institution","Normal school with extra care"],[
+["Marked blindness",0,"Special institution."],
+["Marked deafness",0,"Special institution."],
+["Minor defect",1,"Normal school."],
+["Minor defect needing teacher attention",1,"Teachers and health workers give increasing care."]]]],
+[["A child falls in the playground and the school nurse is absent. BEST action?",["Teachers give first aid","Ignore","Send the child home alone","Wait until tomorrow"],0,"Teachers should be able to provide first aid."],
+["A new student has no clear DPT history. BEST action?",["Two DT doses 4 weeks apart at age 5-6","No action","Give DPT at 40","Refuse admission"],0,"Check immunization at admission."],
+["A student often skips school and shows drug use. Which service helps most?",["Guidance and counselling for mental health","First aid","Sports day","Library"],0,"Promotion of mental health."],
+["A blind child joins a school. BEST plan?",["Training in a special institution","Ignore the disability","Drop out","Hide the child"],0,"Marked disabilities need special institutions."],
+["A school wants to evaluate its health services. What helps most?",["Complete, accurate, continuous health records","Rumours","Exam results","Uniform colours"],0,"Records evaluate and improve services."]]],
+["Essential Drugs",[
+["Essential drugs are which element of PHC?",["First","Fifth","Eighth","Tenth"],2,"Eighth element: basic laboratory services and essential drugs."],
+["An essential drug list is:",["A list of basic, most important drugs that are effective, safe and satisfy needs","A list of all brands","A price list","A list of newest drugs"],0,"Definition."],
+["Which does NOT determine a country’s essential drug list?",["Prevailing diseases","Type of personnel available","Financial resources","Brand advertising"],3,"Also genetic, demographic and environmental factors."],
+["Patient compliance of only 20-50% suggests:",["Poor communication between prescriber and patient","A perfect system","Excess drug supply","Low prices"],0,"A cause of irrational use."],
+["Polypharmacy means:",["A high number of drugs on each prescription","One drug","Generic prescribing","No prescription"],0,"A cause of irrational drug use."],
+["Essential drugs should be written in:",["Generic names","Brand names","Slang","Code"],0,"With a drug information sheet."],
+["An essential drug list should favour:",["Simple drugs; avoid combinations","Fixed combinations","Rare drugs","Experimental drugs"],0,"Simple, common, universal."],
+["A safe drug has:",["A high therapeutic index","A low therapeutic index","No indication","High price"],0,"One principle of rational use."],
+["Which is NOT a principle of rational drug use?",["Right route","Affordable price","Available when needed","Highest brand price"],3,"Nine principles."],
+["Dispensing doses for only one or two days is due to:",["Low income of the patient","Excess stock","Regulation","Generic names"],0,"It pushes pharmacists to partial dispensing."],
+["Self-medication occurs when patients do not know:",["Mode of action, length of treatment and side effects","The date","The price","Their weight"],0,"A cause of irrational use."],
+["Selected essential drugs should meet tests of:",["Quality, bioavailability and bioequivalence","Colour only","Packaging only","Popularity"],0,"Standards in the guidelines."],
+["Hospital formularies are used as:",["A reference for the essential drug list","Advertisements","Tax records","Patient lists"],0,"Guideline for establishing the list."],
+["For each listed drug, which information must be available?",["Pharmacokinetics, interactions and adverse reactions","Colour of box","Brand slogan","Shipping weight"],0,"Per the guidelines."]],
+[["Select principles of rational drug use:",["Appropriate drug","Right dose","Right route","Safe","Affordable price","Most heavily advertised"],[0,1,2,3,4],"Also right intervals, effective, acceptable quality, available."],
+["Select causes of irrational drug use:",["Polypharmacy","Low patient compliance","Self-medication","Incorrect prescribing","Numerous medicinal alternatives","Use of generic names"],[0,1,2,3,4],"Also incomplete information and low bioavailability."],
+["Select factors that make essential lists differ between countries:",["Prevailing diseases","Type of personnel available","Financial resources","Genetic factors","Demographic and environmental factors","Brand names"],[0,1,2,3,4],"Per the lecture."],
+["Select characteristics of an essential drug list:",["Consistent with prevalent diseases","Simple drugs","Common drugs of universal relevance","Flexible to health changes","Generic names with information sheets","Many fixed combinations"],[0,1,2,3,4],"Combinations should be avoided."],
+["Select guidelines for establishing the list:",["Statistical data about common diseases","Survey of health centres and budgets","Hospital formularies as reference","Quality, bioavailability and bioequivalence standards","Selection by sales volume"],[0,1,2,3],"Plus pharmacokinetic and ADR data."]],
+[["Causes of irrational drug use: match",["Polypharmacy","Low compliance","Self-medication","Incorrect prescribing","Low-income dispensing"],[
+["High number of drugs on each prescription",0,"Polypharmacy."],
+["20-50% compliance indicating poor communication",1,"Low compliance."],
+["Patients unaware of action, duration or side effects",2,"Self-medication."],
+["Wrongly given antibiotics or low-efficacy drugs",3,"Incorrect prescribing."],
+["Doses dispensed for one or two days only",4,"Low income."]]],
+["Essential list features: match",["Simple drugs","Generic names","Flexible","Priorities indicated","Consistent with prevalent diseases"],[
+["Combinations are avoided",0,"Simple."],
+["Written with a drug information sheet",1,"Generic names."],
+["Can adapt to changing health needs",2,"Flexible."],
+["Shows which needs come first",3,"Priorities."],
+["Matches the country’s disease pattern",4,"Consistent."]]]],
+[["A prescriber gives nine drugs for a simple cold. What is the problem?",["Polypharmacy","Generic prescribing","Good practice","Low cost"],0,"A cause of irrational use."],
+["A patient stops an antibiotic after 2 days because he does not understand its purpose. Which fix?",["Better communication and counselling","Give more drugs","Ignore","Change brand"],0,"Low compliance reflects poor communication."],
+["A pharmacy dispenses only two days of medicine because patients cannot afford more. Which cause and fix?",["Low income; provide affordable essential drugs","Excess generics","Too many specialists","No cause"],0,"Affordable price is a rational-use principle."],
+["A country is drafting an essential drug list. BEST first step?",["Collect statistics on common diseases and survey facilities and budgets","Copy another country exactly","Choose by brand","Choose newest drugs"],0,"Per the guidelines."],
+["A hospital proposes many fixed-dose combinations for its essential list. BEST response?",["Prefer simple drugs and avoid combinations","Accept them all","Use brand names","Skip the list"],0,"Simple drugs are a characteristic."],
+["Two drugs are equally effective; one has a narrow therapeutic index. Which is preferred?",["The one with a high therapeutic index (safer)","The narrow one","The costlier","Neither"],0,"Safe drugs have a high therapeutic index."]]]];
+N.forEach(([l,m,x,e,s])=>{m.forEach(([q,o,a,t])=>ALL.push({l,k:'MCQ',q,o,a:[a],e:t}));x.forEach(([q,o,a,t])=>ALL.push({l,k:'Pick all',q,o,a,e:t,m:1}));e.forEach(([th,o,it])=>it.forEach(([q,a,t])=>ALL.push({l,k:'EMQ',th,q,o,a:[a],e:t})));s.forEach(([q,o,a,t])=>ALL.push({l,k:'Scenario',q,o,a:[a],e:t}))});
+ALL.forEach((x,i)=>x.id=i);
+
+const AR=["وثيقة ألما آتا (1978) هي التي عرّفت الرعاية الصحية الأولية وجعلتها الوحدة الأساسية للخدمة.","يزور الطبيب المركز الفرعي كل أسبوعين على الأقل في يوم ثابت لمتابعة العمل وتقديم العلاج.","اليوم الصحي في الأنغانواري يُنظَّم مرة كل شهر ضمن مهام الطبيب العلاجية.","الحد الأدنى للكلور الحر 0.5 ملغ/لتر بعد ساعة تماس؛ أقل منه لا يكفي للتعقيم.","نقطة الانكسار: يُستهلك طلب الكلور أولاً، وبعدها يبقى كل كلور مضاف على شكل كلور حر.","حمض الهيبوكلوروس (HOCl) هو المبيد الأساسي؛ أيونات الهيبوكلوريت أضعف تأثيراً بكثير.","التاريخ الطبيعي للمرض هو تطوره في الفرد عبر الزمن دون أي تدخل علاجي، من التعرض إلى الشفاء أو العجز أو الوفاة.","مثلث الوبائيات: العامل المسبب والمضيف والبيئة، والمرض ينتج عن تفاعلها.","في مرحلة ما قبل المرض لم يدخل العامل المسبب الجسم بعد، لكن العوامل المهيِّئة موجودة.","الركائز الستة: تقديم الخدمة، القوى العاملة، المعلومات، المنتجات الطبية، التمويل، القيادة والحوكمة. سياسة الإسكان ليست منها.","أجزاء المرحاض ذي الحاجز المائي: لوح الجلوس، الوعاء، المحبس (Trap)، الأنبوب، الحفرة، والمبنى.","وصف العلاج للمرضى الخارجيين من مهام الطبيب وليس فني المختبر.","المثقِّف الصحي في المنطقة يراجع سجل الأزواج المؤهلين ويشرف على التثقيف والتحفيز.","إعادة التأهيل تنتمي للوقاية من المستوى الثالث (Tertiary) حسب ليفيل.","النتائج النهائية للمرض: الشفاء أو العجز أو الوفاة، وليس شيئاً آخر.","مبادئ الكلورة: ماء رائق، تقدير طلب الكلور، وكلور حر 0.5 ملغ/لتر لمدة ساعة.","المراحيض غير الشبكية: الحفرة والحاجز المائي وغيرها؛ أما الشبكات مع محطات المعالجة فللمناطق ذات المجاري.","وظائف المركز: الرعاية الطبية، الأمومة والطفولة وتنظيم الأسرة، المياه الآمنة، الصرف، مكافحة الأمراض المتوطنة، التثقيف، والمختبر الأساسي.","البراز ينقل العدوى عبر الماء الملوث والأيدي والذباب والخضار غير المغسولة، لذا التخلص الآمن منه ضروري.","الشريحة تقول إن المجتمع والخدمات المجتمعية كثيراً ما تُنسى عند التخطيط والميزانية.","مرحلة المرض تحت السريري: تغيّرات مرضية بلا أعراض بعد.","التشخيص يكون عادة في مرحلة المرض السريري بعد ظهور الأعراض.","مرحلة القابلية: العامل لم يدخل المضيف بعد وتوجد عوامل مساعدة (ما قبل التسبب بالمرض).","المستوى الأولي للوقاية: تعزيز الصحة والحماية النوعية.","اجتماعات الموظفين الشهرية وطلب الأدوية عمل إداري يقوم به الطبيب.","القابلة التمريضية تضمن لقاح الكزاز و3 زيارات قبل الولادة على الأقل، مع الحديد وحمض الفوليك.","تنظيم الأيام الصحية في الأسواق والمعارض من عمل المثقِّف الصحي.","جمع المصل من مشتبه التهاب الدماغ مهمة فني المختبر.","التمويل الجيد يحمي الناس من التكاليف الباهظة من جيبهم.","الرقابة والتنظيم والمساءلة تعني القيادة والحوكمة.","توفّر الأدوية الأساسية في وقتها يخص ركيزة المنتجات والتقنيات الطبية.","الكوادر الكافية والموزعة بعدل والمؤهلة هي ركيزة القوى العاملة الصحية.","القابلة تتواصل مع كل حامل وتسجلها وتضمن لها الرعاية السابقة للولادة الروتينية.","الولادة الطبيعية لا يُتدخل فيها، لكن أي علامة غير طبيعية تتطلب مساعدة طبية فورية.","يجب إزالة العكارة، ثم تقدير طلب الكلور، ثم إبقاء كلور حر ≥ 0.5 ملغ/لتر لمدة ساعة.","الطفل المصاب بسوء تغذية شديد ومريض يُحوَّل إلى المركز الصحي.","الفحص الذي يكشف المرض مبكراً دون أعراض هو وقاية ثانوية (Secondary).","الخدمات المبنية على المرافق وحدها لن تزيل الحاجة غير الملباة؛ المطلوب خدمات مجتمعية.","الرعاية الأولية الأقرب للناس ويقدمها المركز الصحي الأولي.","الرعاية الثانوية تعالج المشكلات الأعقد والخدمات العلاجية.","الرعاية الثالثية هي مستوى التخصصات الدقيقة.","ألما آتا 1978 أطلقت شعار «الصحة للجميع بحلول عام 2000».","أدى ذلك إلى «الصحة للجميع في القرن الحادي والعشرين».","حضرها ممثلو 134 حكومة ومنظمات تطوعية كثيرة.","المبادئ: العدالة، التغطية الشاملة، الاعتماد على الذات، التنسيق بين القطاعات، مشاركة الناس.","يجب أن تكون الخدمة سهلة الوصول ومريحة.","التوافر: وجود الخدمة عند الحاجة.","قابلية التقييم (Assessability) من متطلبات الرعاية الأولية.","المساءلة: مسؤولية مقدمي الخدمة أمام المجتمع.","الشمولية: تغطية كل جوانب المشكلة الصحية الواحدة.","الاتساع: تغطية كل أنواع الاحتياجات الصحية.","الاستمرارية: متابعة الرعاية مع الوقت.","الكفاية: أن تكفي الخدمة حاجة السكان.","القدرة على تحمل التكلفة.","يجب أن يثق المريض بالرعاية ويطمئن لسرية معلوماته.","عددها عشرة، من التثقيف الصحي إلى خدمات الإحالة.","أول الاستراتيجيات الأربع لمنظمة الصحة العالمية.","هدفها الأساسي رعاية جيدة للمريض.","تشمل أيضاً الصحة النفسية والإعاقات الجسدية.","إضافة إلى المشاركة في التخطيط والتنفيذ.","يقدمها كادر مدرَّب مناسباً مع نظام إحالة متكامل.","تشمل كذلك الثروة الحيوانية والغذاء والصناعة.","الثمانية الأخرى هي مبادئ الـ A’s.","أخرى: التثقيف، الأمومة والطفولة وتنظيم الأسرة، الأمراض المتوطنة، علاج الأمراض الشائعة، المختبر والأدوية، التدريب.","هذه هي استراتيجيات منظمة الصحة العالمية الأربع.","تشمل أيضاً تنظيم الأسرة والتوعية ومكافحة الأمراض.","تقدمها المراكز الصحية الأولية.","هذه رعاية ثانوية.","الرعاية الثالثية تشمل التدريب أيضاً.","رعاية أولية.","رعاية ثانوية.","التوافر.","سهولة الوصول (Accessibility): جغرافياً واقتصادياً.","القبول (Acceptability): ثقة وسرية.","المساءلة.","الشمولية.","الاستمرارية.","سهولة الوصول الجغرافي والاقتصادي، وهذا ما ينقص الأم البعيدة الفقيرة.","الشمولية تغطي الوقاية حتى التأهيل.","يجب تنسيق الرعاية بين مقدميها عبر الزمن.","القبول يعتمد على الثقة والسرية.","الاعتماد على الذات ومشاركة الناس مبدآن أساسيان.","مستشفيات المقاطعة هي أول مستوى للإحالة.","استهدف الأسباب الرئيسية للوفاة لدى الفئات المحرومة.","التنسيق بين القطاعات مبدأ أساسي في الرعاية الأولية."];
+
+const L='ABCDEF',app=document.getElementById('app'),KN={MCQ:'اختيار من متعدد','Pick all':'اختر كل الصحيح',EMQ:'مطابقة',Scenario:'حالة عملية'};
+let TM,TL,LF='',D={m:[],a:0,c:0,snd:1,th:'auto',best:0,bk:[],fs:0},cur=[],n=0,score=0,miss=[],sel=[],done=0,last='mix',ctx,streak=0;
+try{Object.assign(D,JSON.parse(localStorage.getItem('rfl')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rfl',JSON.stringify(D))}catch(e){}};
+const sh=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
+function tone(seq,type,vol){if(!D.snd)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();const t0=ctx.currentTime;seq.forEach(([f,t,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol||.15,t0+t);g.gain.exponentialRampToValueAtTime(.001,t0+t+(d||.22));o.connect(g);g.connect(ctx.destination);o.start(t0+t);o.stop(t0+t+(d||.22)+.03)})}catch(e){}}
+const SFX={ok:()=>tone([[660,0],[880,.11],[1320,.22]],'sine'),no:()=>{tone([[220,0,.2],[165,.15,.28]],'sawtooth',.12);try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}},tap:()=>tone([[520,0,.07]],'triangle',.08),win:()=>tone([[523,0],[659,.13],[784,.26],[1046,.4,.4]],'sine'),lose:()=>tone([[392,0],[330,.18],[262,.36,.35]],'triangle')};
+function theme(){const r=document.documentElement;document.getElementById('w').style.zoom=[1,1.12,1.25][D.fs||0];D.th=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',D.th);const t=document.getElementById('tb'),s=document.getElementById('sb');if(t)t.textContent={auto:'🌗',light:'☀️',dark:'🌙'}[D.th];if(s)s.textContent=D.snd?'🔊':'🔇'}
+const tk=x=>x.k=='Pick all'?'اختر كل الصحيح':KN[x.k];
+const pool=()=>ALL.filter(x=>!LF||x.l==LF);
+function home(){clearInterval(TM);
+ const acc=D.a?Math.round(D.c/D.a*100):0,K=[['MCQ','📝'],['EMQ','🔗'],['Pick all','☑️'],['Scenario','🩺']];
+ app.innerHTML=`<div class="hero"><b>أهلاً بك في Rafaelo 👋</b><span>اختر القائمة ثم ابدأ. الأخطاء تُحفظ لتراجعها لاحقاً.</span></div><div class="dua"><p>﴿رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَل لِّي مِن لَّدُنكَ سُلْطَانًا نَّصِيرًا﴾</p><p>رب أسألك فهم النبيين وحفظ الملائكة المرسلين، ربي اجعل قلوبنا عامرة بذكرك وعقولنا بخشيتك وأسرارنا بطاعتك إنك على ما تشاء قدير</p></div>
+<div class="stats"><div><b>${D.a}</b>إجابة</div><div><b>${acc}%</b>الدقة</div><div><b>${D.m.length}</b>للتصحيح</div></div>
+<h2>اختر القائمة</h2><button class="mode" style="width:100%;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center" data-act="lists"><span><b>${LF||'كل المحاضرات'}</b><span>${pool().length} سؤال</span></span><span>🗂️ تغيير</span></button>
+<div class="grid"><button class="mode gold" data-act="go" data-v="mix"><i>🎲</i><b>جولة مختلطة</b><span>20 سؤالاً عشوائياً</span></button>${K.map(([k,i])=>`<button class="mode" data-act="go" data-v="${k}"><i>${i}</i><b>${KN[k]}</b><span>${pool().filter(x=>x.k==k).length} سؤال</span></button>`).join('')}<button class="mode" data-act="go" data-v="mist"><i>🔁</i><b>مراجعة الأخطاء</b><span>${D.m.length} سؤال</span></button><button class="mode" data-act="go" data-v="fav"><i>⭐</i><b>المحفوظة</b><span>${D.bk.length} سؤال</span></button><button class="mode" data-act="go" data-v="exam"><i>⏱️</i><b>اختبار بوقت</b><span>30 سؤالاً · 20 دقيقة</span></button></div>
+<div class="c"><button class="link" data-act="reset">إعادة ضبط التقدم</button></div>`}
+function lists(){
+ const ls=['',...new Set(ALL.map(x=>x.l))];
+ ov(`<h2>اختر قائمة أخرى</h2><div class="lst">${ls.map(l=>`<button class="${l==LF?'on':''}" data-act="pickl" data-v="${l}"><span>${l||'All lectures'}</span><span>${ALL.filter(x=>!l||x.l==l).length}</span></button>`).join('')}</div><button class="btn alt" data-act="close">إغلاق</button>`)}
+function ov(h){close();const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="sheet">${h}</div>`;document.body.appendChild(d)}
+function close(){const o=document.getElementById('ov');if(o)o.remove()}
+function go(k){if(k=='mist')return mist();if(k=='fav'){last=k;return D.bk.length?start(sh(D.bk.map(i=>ALL[i]))):0}if(k=='exam'){last=k;const q=sh(pool()).slice(0,30);return q.length?start(q,1):0}last=k;const P=pool();const q=k=='mix'?sh(P).slice(0,20):sh(P.filter(x=>x.k==k));if(!q.length)return;start(q)}
+function start(l,ex){clearInterval(TM);cur=l;n=0;score=0;miss=[];streak=0;if(ex){TL=1200;TM=setInterval(()=>{TL--;const t=document.getElementById('tm');if(t)t.textContent='⏱ '+Math.floor(TL/60)+':'+String(TL%60).padStart(2,'0');if(TL<=0){clearInterval(TM);res()}},1000)}show()}
+function head(){return `<div class="qtop"><button class="pill x" data-act="exit">✕ خروج</button><button class="pill" data-act="lists2">🗂️ قائمة أخرى</button><button class="pill" data-act="star">${D.bk.includes(cur[n].id)?'⭐':'☆'}</button><button class="pill" data-act="skip">تخطي ⏭</button></div>`}
+function show(){
+ const x=cur[n];sel=[];done=0;
+ app.innerHTML=head()+`<div class="bar"><i style="width:${n/cur.length*100}%"></i></div><div class="meta"><span class="chip">${tk(x)}</span><span><b id="tm"></b> ${n+1} / ${cur.length}${streak>1?' · 🔥 '+streak:''}</span></div>${x.th?`<p class="th">${x.th}</p>`:''}<h3>${x.q}</h3>${x.m?'<p class="hint">يمكنك اختيار أكثر من إجابة</p>':''}<div>${x.o.map((t,j)=>`<button class="opt" style="animation-delay:${j*.04}s" data-act="opt" data-v="${j}"><b>${L[j]}</b><span>${t}</span></button>`).join('')}</div><div id="fb"></div><div id="row">${x.m?'<button class="btn" data-act="check">تأكيد الإجابة</button>':''}</div>`}
+function pick(j,b){if(done)return;const x=cur[n];SFX.tap();if(x.m){sel=sel.includes(j)?sel.filter(v=>v!=j):[...sel,j];b.classList.toggle('sel')}else{sel=[j];check()}}
+function check(){
+ if(done||!sel.length)return;done=1;const x=cur[n],ok=sel.length==x.a.length&&x.a.every(j=>sel.includes(j));
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.remove('sel');if(x.a.includes(j))b.classList.add('ok');else if(sel.includes(j))b.classList.add('no')});
+ D.a++;if(ok){D.c++;score++;streak++;D.best=Math.max(D.best||0,streak);D.m=D.m.filter(i=>i!=x.id)}else{streak=0;miss.push(x.id);if(!D.m.includes(x.id))D.m.push(x.id)}
+ save();ok?SFX.ok():SFX.no();
+ const wr=sel.filter(j=>!x.a.includes(j)),mi=x.a.filter(j=>!sel.includes(j)),T=(a,c)=>a.map(j=>`<span class="tag ${c}">${L[j]}. ${x.o[j]}</span>`).join(' '),ar=AR[x.id];
+ const why=`<div class="why"><small>💡 الشرح</small>${ar?ar:'<span class="sm">الشرح العربي لهذه المحاضرة غير مضاف بعد، وهذا هو الشرح بالإنجليزية:</span>'}${ar?'':`<div class="en">${x.e}</div>`}${ar?`<div class="sm en" style="margin-top:4px">${x.e}</div>`:''}</div>`;
+ document.getElementById('fb').innerHTML=ok?`<div class="fb ok"><b>✅ إجابة صحيحة!</b>${why}</div>`:`<div class="fb no"><b>❌ إجابة خاطئة</b>${wr.length?`<p>اخترت خطأً:</p><div class="row2">${T(wr,'r')}</div>`:''}${mi.length?`<p>${x.m?'فاتتك الإجابات الصحيحة:':'الإجابة الصحيحة:'}</p><div class="row2">${T(mi,'g')}</div>`:''}${why}<p class="sm">حُفظ السؤال في «مراجعة الأخطاء».</p></div>`;
+ document.getElementById('row').innerHTML=`<button class="btn" data-act="next">${n+1<cur.length?'السؤال التالي ←':'عرض النتيجة'}</button>`;
+ document.getElementById('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function res(){clearInterval(TM);
+ const p=Math.round(score/cur.length*100),m=p>=90?'ممتاز! 🏆':p>=70?'أحسنت 👏':p>=50?'جيد، استمر 💪':'راجع الأخطاء وأعد المحاولة 📚';
+ app.innerHTML=`<div class="ring" style="--p:${p}"><div>${p}%</div></div><p class="c"><b>${score} من ${cur.length}</b> — ${m}<br><span class="sm">${miss.length?miss.length+' سؤال حُفظ في الأخطاء':'لا أخطاء في هذه الجولة'} · أفضل سلسلة: 🔥 ${D.best||0}</span></p>${miss.length?'<button class="btn" data-act="go" data-v="mist">راجع الأخطاء</button>':''}<button class="btn alt" data-act="again">🔄 أعد هذه الجولة</button><button class="btn alt" data-act="lists2">🗂️ اختر قائمة أخرى</button><button class="btn alt" data-act="home">🏠 الرئيسية</button>`;p>=60?SFX.win():SFX.lose()}
+function mist(){
+ const l=D.m.map(i=>ALL[i]);
+ app.innerHTML=`<button class="link" data-act="home">→ الرئيسية</button><h2>الأخطاء للمراجعة</h2>`+(l.length?`<button class="btn" data-act="prac">تدرّب على ${l.length} سؤال</button>`+l.map(x=>`<div class="card"><span class="chip">${tk(x)}</span><h4>${x.th?x.th+': ':''}${x.q}</h4><p class="okt">✔ ${x.a.map(j=>x.o[j]).join('; ')}</p><p>${AR[x.id]||''}</p><p class="sm en">${x.e}</p><button class="link" data-act="fix" data-v="${x.id}">تم التصحيح ✓</button></div>`).join(''):'<p class="empty">لا توجد أخطاء بعد 🎉<br>الأسئلة التي تخطئ فيها تُحفظ هنا.</p>')}
+function exitSheet(){ov(`<h2>الخروج من الجولة؟</h2><p class="sm">تقدمك محفوظ تلقائياً.</p>${n>0?'<button class="btn" data-act="finish">إنهاء وعرض النتيجة</button>':''}<button class="btn alt" data-act="home">🏠 الخروج للرئيسية</button><button class="btn alt" data-act="close">متابعة الجولة</button>`)}
+document.onclick=e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a!='opt'&&a!='tb'&&a!='sb')SFX.tap();
+ if(a=='go'){close();go(v)}else if(a=='opt')pick(+v,b);else if(a=='check')check();
+ else if(a=='next'){n++;n<cur.length?show():res()}
+ else if(a=='star'){const i=cur[n].id;D.bk=D.bk.includes(i)?D.bk.filter(v=>v!=i):[...D.bk,i];save();b.textContent=D.bk.includes(i)?'⭐':'☆'}else if(a=='fs'){D.fs=((D.fs||0)+1)%3;save();theme()}
+ else if(a=='skip'){if(n+1<cur.length){n++;show()}else res()}
+ else if(a=='home'){close();home()}else if(a=='again')go(last);
+ else if(a=='prac')start(sh(D.m.map(i=>ALL[i])));
+ else if(a=='fix'){D.m=D.m.filter(i=>i!=+v);save();mist()}
+ else if(a=='exit')exitSheet();else if(a=='finish'){close();cur=cur.slice(0,Math.max(n+(done?1:0),1));res()}
+ else if(a=='lists'||a=='lists2')lists();
+ else if(a=='pickl'){LF=v;close();home()}else if(a=='close')close();
+ else if(a=='sb'){D.snd=D.snd?0:1;save();theme();SFX.tap()}
+ else if(a=='tb'){D.th={auto:'light',light:'dark',dark:'auto'}[D.th];save();theme()}
+ else if(a=='reset'){if(b.dataset.s){D={m:[],a:0,c:0,snd:D.snd,th:D.th,best:0,bk:D.bk,fs:D.fs};save();home()}else{b.dataset.s=1;b.textContent='اضغط مرة أخرى لحذف كل التقدم'}}};
+theme();home();
+
+</script></body></html>
