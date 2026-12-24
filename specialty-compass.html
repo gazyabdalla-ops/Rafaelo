@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوصلة التخصص الطبي</title>
+<meta name="claude:search" content="اختبار عربي تفاعلي لتفضيلات التخصص الطبي مستوحى من فكرة MSPI. يجيب المستخدم عن 48 عبارة ثم يرى التخصصات الأقرب إلى تفضيلاته وأسباب ذلك.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');
+:root{color-scheme:light;--bg:#f3f7f7;--card:#fff;--ink:#12282d;--mute:#557077;--line:#d3e1e2;--ac:#0b6e75;--on:#fff;--warn:#8a5300;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1b1f;--card:#16282d;--ink:#e6f1f2;--mute:#9bb6bb;--line:#2b444a;--ac:#5cc6cc;--on:#07191c;--warn:#f0b963}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1b1f;--card:#16282d;--ink:#e6f1f2;--mute:#9bb6bb;--line:#2b444a;--ac:#5cc6cc;--on:#07191c;--warn:#f0b963}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px}h1{margin:0;font-size:1.8rem}h2{font-size:1.2rem}
+.m{color:var(--mute);font-size:.9rem}.w{color:var(--warn)}
+.q,.r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.s{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 4px}
+.s button{font-size:.75rem;line-height:1.4}button[aria-pressed=true],.go{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.go{padding:10px 20px}button:disabled{opacity:.45}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+textarea{width:100%;height:120px}
+@media print{button,.row{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>بوصلة التخصص الطبي</h1>
+<div class="m">إعداد: Gazy Abdalla Ahmed Ebrahim</div>
+<div id="app"></div>
+</main>
+<script>
+const D=['الإجراءات اليدوية','التفكير التشخيصي','العلاقة الممتدة مع المريض','الحالات الحادة','شمولية الممارسة','التقنية والصور','التواصل النفسي','العمل مع الأطفال','انتظام نمط الحياة','المرض الخطير والموت','البحث العلمي','صحة المجتمع'];
+// 4 items per dimension; the last one is reverse-scored
+const Q=[
+['أستمتع بإنجاز عمل دقيق بيدي لساعات','أرغب أن تكون العمليات أو القثطرة جزءاً أساسياً من يومي','يرضيني حل مشكلة المريض بتدخل مباشر أراه فوراً','أفضل ألا يتضمن عملي اليومي أي إجراءات تداخلية'],
+['تجذبني الحالات الغامضة ذات التشخيص التفريقي الطويل','أستمتع بربط الفيزيولوجيا المرضية بالتحاليل للوصول للتشخيص','أقرأ عن حالة محيرة حتى بعد انتهاء الدوام','أفضل الحالات الواضحة ذات الخطوات المحددة'],
+['أريد متابعة المرضى أنفسهم لسنوات','يسعدني أن يعرفني المريض ويعرف أسرتي أني طبيبهم','أجد معنى في إدارة مرض مزمن خطوة بخطوة','أفضل أن تنتهي علاقتي بالمريض بانتهاء المناوبة أو الإجراء'],
+['أكون في أفضل حالاتي عندما يتدهور مريض فجأة','أحب اتخاذ قرارات سريعة بمعلومات ناقصة','تحفزني بيئة الطوارئ والعناية المركزة','أتجنب المواقف التي تتطلب إنقاذ حياة خلال دقائق'],
+['أحب التعامل مع جميع أجهزة الجسم','يسعدني أن أرى مشاكل متنوعة جداً في اليوم الواحد','أريد أن أكون المرجع الأول لأي شكوى','أفضل التعمق في جهاز واحد وإتقانه'],
+['أستمتع بقراءة الصور الشعاعية أو الشرائح والأنماط البصرية','تجذبني الأجهزة والتقنيات الطبية الحديثة','أفكر بصرياً ومكانياً بسهولة','يملني الجلوس أمام الشاشات أو المجهر'],
+['أرتاح للاستماع الطويل لمشاعر المريض','تهمني العوامل النفسية والاجتماعية بقدر العضوية','يلجأ إلي الناس للحديث عن مشاكلهم','ترهقني المحادثات العاطفية الطويلة'],
+['أستمتع بالتعامل مع الأطفال حتى وهم يبكون','أرتاح لشرح الخطة للوالدين القلقين','تجذبني متابعة النمو والتطور','أفضل أن يكون جميع مرضاي من البالغين'],
+['أريد ساعات عمل يمكن توقعها','الوقت للأسرة والهوايات أولوية لا أتنازل عنها','أفضل تخصصاً قليل المناوبات الليلية','أقبل الاستدعاء الليلي المتكرر دون ضيق'],
+['أستطيع مرافقة مريض في مرحلة متقدمة من مرضه','أرى في إيصال الخبر السيئ مهارة أريد إتقانها','أحتمل أن يتوفى بعض مرضاي رغم أفضل رعاية','يصعب علي العمل مع احتمال وفاة مرتفع'],
+['أريد أن يكون البحث جزءاً ثابتاً من مسيرتي','أستمتع بتحليل البيانات وقراءة الدراسات','يثيرني تخصص تتغير علاجاته بسرعة','أفضل ممارسة سريرية خالية من البحث'],
+['يهمني الوقاية على مستوى المجتمع أكثر من علاج فرد','أحب تصميم البرامج الصحية ودراسة الأوبئة','أرى نفسي في وزارة صحة أو منظمة دولية','لا تجذبني السياسات الصحية والإدارة']];
+// typical profile per specialty (0-4), same order as D: editorial estimates
+const S=[['الطب الباطني','143243202321'],['الأورام وأمراض الدم','144212302441'],['أمراض القلب','333314201331'],['طب الأعصاب','143213202330'],['طب الأسرة','124141333113'],['طب الأطفال','133241342222'],['الطب النفسي','034110414122'],['طب الطوارئ','330442123312'],['التخدير','320424013220'],['العناية المركزة','341434201420'],['الجراحة العامة','421422110320'],['جراحة العظام','411213111010'],['جراحة المخ والأعصاب','431304110430'],['النساء والتوليد','423322310112'],['طب العيون','422104114021'],['الأنف والأذن والحنجرة','322113223110'],['المسالك البولية','422213212220'],['الأمراض الجلدية','223021224021'],['الأشعة','140144014120'],['علم الأمراض','140033004131'],['الطب الطبيعي والتأهيل','224022324111'],['الصحة العامة','010021214034']];
+const L=['لا أبداً','لا غالباً','محايد','نعم غالباً','نعم جداً'];
+const app=document.getElementById('app'),KEY='compass1';
+let st={a:{},top:[],p:0};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+// stable mixed order: one dimension after another
+const order=[];for(let i=0;i<4;i++)for(let d=0;d<12;d++)order.push([d,(i+d)%4]);
+const el=(h)=>{app.innerHTML=h};
+function go(p){st.p=p;save();draw();scrollTo(0,0)}
+function ans(k,v){st.a[k]=v;save();const y=scrollY;draw();scrollTo(0,y)}
+function pick(d){const i=st.top.indexOf(d);i<0?st.top.length<3&&st.top.push(d):st.top.splice(i,1);save();draw()}
+let armed=false;
+function reset(){if(!armed){armed=true;document.getElementById('rs').textContent='اضغط مرة أخرى للمسح';return}armed=false;st={a:{},top:[],p:0};go(0)}
+function draw(){
+const p=st.p;
+if(p===0)return el(`<p>48 عبارة تقيس 12 بُعداً، تستغرق نحو 10 دقائق. أجب عما تستمتع به فعلاً، لا عما تظنه مثالياً أو ما تتقنه حالياً.</p><div class="r w">هذا أداة استرشادية أصلية مستوحاة من فكرة MSPI، وليست اختبار MSPI الرسمي، ولم تخضع لدراسة صدق أو ثبات. لا تبنِ قرارك عليها وحدها.</div><button class="go" onclick="go(1)">${Object.keys(st.a).length?'تابع الاختبار':'ابدأ الاختبار'}</button>`);
+if(p<=8){const set=order.slice((p-1)*6,p*6),done=set.every(([d,i])=>st.a[d+'-'+i]!=null);
+return el(`<div class="m">صفحة ${p} من 8</div><div class="bar"><i style="width:${Object.keys(st.a).length/.48}%"></i></div>`+set.map(([d,i])=>`<div class="q">${Q[d][i]}<div class="s">${L.map((t,v)=>`<button aria-pressed="${st.a[d+'-'+i]===v}" onclick="ans('${d}-${i}',${v})">${t}</button>`).join('')}</div></div>`).join('')+`<div class="row"><button class="go" ${done?'':'disabled'} onclick="go(${p+1})">التالي</button><button onclick="go(${p-1})">السابق</button></div>`)}
+if(p===9)return el(`<h2>اختر أهم 3 أبعاد في قرارك</h2><p class="m">يتضاعف وزنها في النتيجة.</p><div class="row">${D.map((n,d)=>`<button aria-pressed="${st.top.includes(d)}" onclick="pick(${d})">${n}</button>`).join('')}</div><div class="row"><button class="go" ${st.top.length===3?'':'disabled'} onclick="go(10)">اعرض النتيجة</button><button onclick="go(8)">السابق</button></div>`);
+result()}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function result(){
+let gaps=0;
+const me=D.map((_,d)=>{const v=[0,1,2,3].map(i=>i===3?4-st.a[d+'-3']:st.a[d+'-'+i]);if(Math.abs(mean(v.slice(0,3))-v[3])>=2.5)gaps++;return mean(v)});
+const res=S.map(([n,c])=>{const s=[...c].map(Number);let sw=0,sd=0;s.forEach((x,d)=>{const w=(st.top.includes(d)?2:1)*(1+Math.abs(x-2)/2);sw+=w;sd+=w*Math.abs(x-me[d])/4});
+const ma=mean(me),ms=mean(s);let a=0,b=0,cc=0;s.forEach((x,d)=>{a+=(me[d]-ma)*(x-ms);b+=(me[d]-ma)**2;cc+=(x-ms)**2});
+const r=b?a/Math.sqrt(b*cc):0;
+return{n,s,score:Math.round(50*(1-sd/sw)+50*(r+1)/2)}}).sort((x,y)=>y.score-x.score);
+const flat=Math.max(...me)-Math.min(...me)<1.25;
+const why=(s,good)=>D.map((n,d)=>({n,g:Math.abs(s[d]-me[d]),k:Math.abs(s[d]-2)+Math.abs(me[d]-2)})).filter(o=>good?o.g<=1&&o.k>=2:o.g>=2).sort((x,y)=>good?y.k-x.k:y.g-x.g).slice(0,3).map(o=>o.n).join('، ')||'لا يوجد بارز';
+const close=res.filter(r=>res[0].score-r.score<=4).length;
+const text='نتيجة بوصلة التخصص (إعداد Gazy Abdalla Ahmed Ebrahim)\n'+res.map((r,i)=>`${i+1}. ${r.n}: ${r.score}`).join('\n');
+el(`<h2>أقرب 5 تخصصات لتفضيلاتك</h2><p class="m">الرقم درجة تقارب من 100، وليس احتمال نجاح أو قبول.</p>
+${flat?'<div class="r w">إجاباتك متقاربة جداً بين الأبعاد، لذا التمييز بين التخصصات ضعيف. أعد الاختبار بعد دورات سريرية أكثر.</div>':''}
+${gaps>2?`<div class="r w">ظهر تناقض في ${gaps} أبعاد. راجع إجاباتك أو أعد الاختبار لاحقاً.</div>`:''}
+${close>1?`<div class="r w">أول ${close} تخصصات متقاربة (الفرق 4 درجات أو أقل). اعتبرها متعادلة.</div>`:''}
+${res.slice(0,5).map(r=>`<div class="r"><b>${r.n}</b> (${r.score})<div class="bar"><i style="width:${r.score}%"></i></div><div class="m">نقاط التوافق: ${why(r.s,true)}<br>نقاط تحتاج تفكيراً: ${why(r.s,false)}</div></div>`).join('')}
+<h2>ملفك الشخصي</h2>${D.map((n,d)=>`<div class="m">${n}: ${Math.round(me[d]*25)}</div><div class="bar"><i style="width:${me[d]*25}%"></i></div>`).join('')}
+<h2>قبل أن تقرر</h2><div class="r">احضر أسبوعين على الأقل في كل من أول 3 تخصصات. اسأل نائباً واختصاصياً عن أسوأ ما في عملهم. راجع فرص التدريب والقبول والدخل في البلد الذي ستتدرب فيه. أعد الاختبار بعد 6 أشهر وقارن.</div>
+<h2>الترتيب الكامل</h2><textarea readonly>${text}</textarea>
+<div class="row"><button onclick="go(9)">عدّل الأولويات</button><button onclick="go(1)">راجع الإجابات</button><button id="rs" onclick="reset()">ابدأ من جديد</button></div>`)}
+draw();
+</script>
+</body>
+</html>
